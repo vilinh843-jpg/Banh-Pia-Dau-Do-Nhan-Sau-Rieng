@@ -1350,7 +1350,7 @@
 
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a class="nav-link" href="#huong-dan">Hướng dẫn XML &amp; HTML</a>
-        <a class="nav-link" href="#tu-banh">Thực đơn 21 vị</a>
+        <a class="nav-link" href="#tu-banh">Thực đơn tiệm bánh</a>
       </nav>
 
       <a class="btn-nav" href="#tu-banh">
@@ -1429,9 +1429,9 @@
             <p class="pillar-desc">Chuẩn hóa nhân vật bằng <code>&lt;character_profile&gt;</code>, giữ kín bí mật riêng trong thẻ <code>ooc_only</code>.</p>
           </div>
           <div class="pillar-item">
-            <span class="pillar-num">02 / MEMORY XML</span>
-            <h2 class="pillar-title">Trạng Thái &amp; Ký Ức AI</h2>
-            <p class="pillar-desc">Khối <code>&lt;game_status&gt;</code> &amp; <code>&lt;memory&gt;</code> giúp AI nhớ mạch truyện, lời hứa và cảm xúc lâu dài.</p>
+            <span class="pillar-num">02 / STORY MEMORY</span>
+            <h2 class="pillar-title">Nhật Ký &amp; Trạng Thái AI</h2>
+            <p class="pillar-desc">Khối <code>&lt;story_memory&gt;</code> / <code>&lt;game_state&gt;</code> cập nhật cuối mỗi lượt giúp AI nhớ mạch truyện, lời hứa và trạng thái thế giới.</p>
           </div>
           <div class="pillar-item">
             <span class="pillar-num">03 / KHUNG HTML</span>
@@ -1468,7 +1468,7 @@
               <span>1. Khối XML Profile User</span>
             </button>
             <button type="button" class="guide-tab-btn" role="tab" aria-selected="false" aria-controls="panel-status" id="tab-status">
-              <span>2. Khối XML GameStatus &amp; Memory</span>
+              <span>2. Khối &lt;story_memory&gt; / &lt;game_state&gt;</span>
             </button>
             <button type="button" class="guide-tab-btn" role="tab" aria-selected="false" aria-controls="panel-html" id="tab-html">
               <span>3. Khung HTML &amp; Lệnh Nhanh</span>
@@ -1507,35 +1507,35 @@
             </div>
           </div>
 
-          <!-- PANEL 2: XML GAMESTATUS & MEMORY -->
+          <!-- PANEL 2: XML STORY_MEMORY / GAME_STATE -->
           <div class="guide-panel" id="panel-status" role="tabpanel" aria-labelledby="tab-status">
             <div class="guide-explain">
-              <h3>Khối <code>&lt;game_status&gt;</code> &amp; <code>&lt;memory&gt;</code> — Bộ nhớ sống cho AI</h3>
+              <h3>Khối <code>&lt;story_memory&gt;</code> / <code>&lt;game_state&gt;</code> — Nhật ký &amp; trạng thái thế giới</h3>
               <p>
-                Thay vì để AI tự suy đoán lại bối cảnh sau nhiều lượt trò chuyện, các thế giới sử dụng khối trạng thái và ký ức có cấu trúc để AI đọc cực chuẩn ở mỗi lượt tiếp theo.
+                Được AI tự động cập nhật ở cuối mỗi lượt để đóng băng chính xác bối cảnh hiện tại và các mốc cốt truyện vừa xảy ra — giúp AI đọc lại cực chuẩn ở lượt kế tiếp.
               </p>
               <ul class="guide-bullets">
-                <li><strong><code>&lt;game_status&gt;</code> theo dõi hiện tại:</strong> Lưu thời gian, thời tiết, địa điểm, trạng thái cảm xúc nhân vật và vật phẩm đang cầm trên tay.</li>
-                <li><strong><code>&lt;memory&gt;</code> lưu mốc quan trọng:</strong> Ghi lại lời hứa, chi tiết nhạy cảm, mối quan hệ đã thay đổi để không bị mâu thuẫn cốt truyện.</li>
-                <li><strong>Hỗ trợ Chuyển Sinh mượt mà:</strong> Khi phòng chat đã dài (50–100 lượt), bạn chỉ cần tổng kết khối ký ức này mang sang phòng chat mới để chơi tiếp đúng khoảnh khắc vừa dừng.</li>
+                <li><strong><code>&lt;game_state&gt;</code> theo dõi trạng thái thế giới:</strong> Ghi nhận thời gian, thời tiết, địa điểm, cảm xúc nhân vật và diễn biến đang diễn ra cuối mỗi lượt.</li>
+                <li><strong><code>&lt;story_memory&gt;</code> lưu nhật ký cốt truyện:</strong> Giữ chặt lời hứa, biến cố, chi tiết nhạy cảm và thay đổi quan hệ để không bị quên hay mâu thuẫn khi chơi dài.</li>
+                <li><strong>Hỗ trợ Chuyển Sinh mượt mà:</strong> Khi phòng chat đã dài (50–100 lượt), bạn chỉ cần tổng kết khối nhật ký này mang sang phòng chat mới để nối tiếp đúng khoảnh khắc vừa dừng.</li>
               </ul>
             </div>
 
             <div class="code-card">
               <div class="code-card-header">
-                <span>game_status_and_memory.xml</span>
+                <span>story_memory_and_game_state.xml</span>
                 <button type="button" class="copy-code-btn" data-copy-target="codeStatus">Sao chép mẫu</button>
               </div>
-              <pre id="codeStatus"><span class="tok-tag">&lt;game_status&gt;</span>
+              <pre id="codeStatus"><span class="tok-tag">&lt;game_state&gt;</span>
   <span class="tok-tag">&lt;time&gt;</span>Thứ Sáu · 22:40 · Mưa rào nhẹ<span class="tok-tag">&lt;/time&gt;</span>
   <span class="tok-tag">&lt;location&gt;</span>Tầng Hai Số 14 — Góc bàn gần cửa sổ<span class="tok-tag">&lt;/location&gt;</span>
   <span class="tok-tag">&lt;mood&gt;</span>Ấm áp, hơi ngập ngừng nhưng bắt đầu thả lỏng<span class="tok-tag">&lt;/mood&gt;</span>
-<span class="tok-tag">&lt;/game_status&gt;</span>
+<span class="tok-tag">&lt;/game_state&gt;</span>
 
-<span class="tok-tag">&lt;memory&gt;</span>
-  <span class="tok-tag">&lt;event</span> <span class="tok-attr">day="1"</span><span class="tok-tag">&gt;</span>Cùng trú mưa và chia nhau tách trà nóng.<span class="tok-tag">&lt;/event&gt;</span>
+<span class="tok-tag">&lt;story_memory&gt;</span>
+  <span class="tok-tag">&lt;log</span> <span class="tok-attr">turn="12"</span><span class="tok-tag">&gt;</span>Cùng trú mưa và chia nhau tách trà nóng.<span class="tok-tag">&lt;/log&gt;</span>
   <span class="tok-tag">&lt;promise&gt;</span>Hẹn cuối tuần quay lại thử mẻ bánh Pía mới.<span class="tok-tag">&lt;/promise&gt;</span>
-<span class="tok-tag">&lt;/memory&gt;</span></pre>
+<span class="tok-tag">&lt;/story_memory&gt;</span></pre>
             </div>
           </div>
 
@@ -1656,7 +1656,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span><strong>Tiệm Bánh Pía</strong> — Có mặt tại Việt Nam · Nướng mới mỗi ngày.</span>
-      <span>Cập nhật link mở lò trực tiếp trong mục <code>CHAR_MENU</code> của file <code>index.html</code>.</span>
+      <span>Giữ trọn hương vị các thế giới nhập vai thủ công.</span>
     </div>
   </footer>
 
@@ -1724,7 +1724,7 @@
           description:
             "Không gian nhập vai 1-1 ấm áp, tự do giới tính xoay quanh những đêm mưa yên tĩnh dưới ánh đèn vàng bên Chú Lục Hoài Nam.",
           tags: ["1-1", "AnyPOV", "Chậm nhiệt", "Đêm mưa"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221EYAuRrevvxxGw0X2sZdLCbAks92MDzC6%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1737,7 +1737,7 @@
           description:
             "Omegaverse đô thị hiện đại, mối quan hệ cấp trên – cấp dưới ngọt căng chậm nhiệt và đầy bí mật với vị Giám đốc Thiết kế lạnh lùng nguyên tắc.",
           tags: ["1-1", "Omegaverse", "Công sở", "Chậm nhiệt"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221LKWQChL_VKtAHIfjdXN8Gf5-x5Rt1CQJ%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1750,7 +1750,7 @@
           description:
             "Không gian nhập vai 1-1 tự do giới tính xoay quanh những đêm mưa muộn tại căn hộ tầng 16 bên anh trai của cậu bạn thân chí cốt.",
           tags: ["1-1", "AnyPOV", "Đô thị", "Gần gũi"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221Qdtyj-2XeQDQDuuUXSGpqRi4Ivdz2oIP%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1763,7 +1763,7 @@
           description:
             "Cuộc sống chung một mái nhà cùng người chồng nghiên cứu viên mặt lạnh, sống theo bảng tính nhưng luôn chiều bạn bằng những cách thực tế nhất.",
           tags: ["1-1", "Hôn nhân", "Ngọt dịu", "Đời thường"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221aRkwFmURmB-EQlWi2I6k-xh6n6Iv6bph%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1776,7 +1776,7 @@
           description:
             "Câu chuyện thuần nhập vai đời thường tại Seoul từ giai đoạn mập mờ sát ranh giới yêu cho tới những buổi hẹn hò bí mật sau ánh đèn sân khấu.",
           tags: ["1-1", "Idol", "Đời thường", "Bí mật"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221nicVcyomOezlwnNWenrAsD9ap-K_O_nT%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1789,7 +1789,7 @@
           description:
             "Thế giới nhập vai thuần tự sự nơi bạn hoàn toàn tự do tạo vai diễn, viết cốt truyện mở màn và sống giữa nhịp điệu rực rỡ của làng giải trí K-pop.",
           tags: ["Living World", "K-pop", "Tự do", "Thuần RP"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221ki6_WetjkmQMFdCzzKEq5bqtH4jch1aO%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
 
@@ -1843,7 +1843,7 @@
           description:
             "Xuyên không thành phi tần thất sủng, tự do dùng tư duy hiện đại náo loạn cả hậu cung khiến vị Lãnh Đế lạnh lùng nhất thiên hạ phải đau đầu.",
           tags: ["Cổ trang", "Xuyên không", "Hài hước", "Thuần RP"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2213lhgV8H0xhXUtEIBzGY76hVSm6Fofb8b%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1856,11 +1856,24 @@
           description:
             "Thế giới mở 100% thuần tự sự giữa ánh đèn neon Cửu Long thập niên 90: tự do chọn xuất thân để sinh tồn, đấu trí, làm ăn hay yêu hận.",
           tags: ["Open World", "Hồng Kông 90s", "Giang hồ", "Thuần RP"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221vunMJ3Uo6C5MCWx85owtNTLrSoh4Udwk%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
 
         // 3. TỦ BÁNH ĐẬM VỊ & GAY CẤN
+        {
+          id: "tokyo-noir-bonten",
+          name: "TOKYO NOIR: BONTEN",
+          subtitle: "Bonten Open World Engine",
+          pastry: "Bánh Pía Trứng Muối Than Tre",
+          category: "dam-vi-gay-can",
+          character: "Thế Giới Ngầm Tokyo · Phạm Thiên",
+          description:
+            "Thế giới mở đậm chất noir giữa lòng Tokyo về đêm xoay quanh tổ chức Phạm Thiên (Bonten) — tự do định đoạt xuất thân, giao dịch và ranh giới sinh tử.",
+          tags: ["Open World", "Tokyo Noir", "Bonten", "Hắc đạo"],
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221Dt6oQ4jadjIo_Ydj_Z_AlhDlJGmgzgv2%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+          guideUrl: ""
+        },
         {
           id: "dai-hoc-dong-lang",
           name: "Đại Học Đông Lăng",
@@ -1884,7 +1897,7 @@
           description:
             "Nhập vai Đam Mỹ (BL) thuần cốt truyện: bạn là Pháp y sắc sảo có chút quái dị, buộc phải phối hợp sát sườn cùng Đội trưởng Trọng án kỷ luật thép.",
           tags: ["BL", "Trinh thám", "Pháp y", "1-1"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2215n0Oyovn3ysnbHvdc0v37-cNPKy3NVbx%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1897,7 +1910,7 @@
           description:
             "Thế giới thuần nhập vai đô thị u tối xoay quanh một nhân vật duy nhất — nơi mọi căng thẳng, rung động và ranh giới sống – chết do bạn quyết định.",
           tags: ["1-1", "Đô thị u tối", "Tâm lý", "Thuần RP"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2217mGsI5pQff6a7tESSry2C2rwGnmQyjPz%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1910,7 +1923,7 @@
           description:
             "Sinh tồn 18+ hiện đại Hàn Quốc: bạn là người thường 100% không dị năng, đấu trí từng phút với lũ Thực Khách biết giả giọng và phân thân.",
           tags: ["Sinh tồn", "Kinh dị", "18+", "Đấu trí"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221eYgmcvzN4RYBdDHDtV3I1YyUGzZ2yxQk%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
 
@@ -1938,20 +1951,7 @@
           description:
             "Thế giới mở cổ trang nhập vai tự do nơi bạn quyết định con đường tu đạo, trừ tà và sinh tồn giữa ranh giới Dương Gian và Huyễn Giới.",
           tags: ["Cổ trang", "Trừ tà", "Huyền huyễn", "Open World"],
-          url: "",
-          guideUrl: ""
-        },
-        {
-          id: "tam-tuyet-tu-gioi",
-          name: "Tam Tuyệt Tu Giới",
-          subtitle: "Ba Phe · Cố Nhân Tương Tàn",
-          pastry: "Bánh Pía Sầu Riêng Ba Lớp",
-          category: "huyen-ao-mo",
-          character: "Living World · Tu Tiên",
-          description:
-            "Thế giới mở thuần nhập vai cốt truyện tập trung 100% vào diễn biến tâm lý, mưu kế 3 phe và bi kịch cố nhân tương tàn.",
-          tags: ["Tu tiên", "Quyền mưu", "Living World", "Thuần RP"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221lDiyv_HE4Y53WlyxBijFFBk7g3pQ3hzO%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1964,7 +1964,7 @@
           description:
             "Câu chuyện nhập vai tự do giàu cảm xúc, nơi hành trình phiêu lưu, lời thoại và những lựa chọn của riêng bạn dẫn dắt toàn bộ số phận.",
           tags: ["Fantasy", "Romance", "Drama", "Thuần RP"],
-          url: "",
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221jxX3SafyDRaeDbu_ccvlUItymHyE_v7M%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
         },
         {
@@ -1977,6 +1977,19 @@
           description:
             "Text-RPG thế giới mở kết hợp chiều sâu hệ thống Ma Pháp/Kiếm Phái cùng tinh thần lập tổ đội thám hiểm mê cung — chọn nhánh Tensei hoặc Isekai.",
           tags: ["Text-RPG", "Isekai", "Ma pháp", "Mê cung"],
+          url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221EAqtf5OP-Dctfu7IYFY2HxmJK6kLlxnP%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
+          guideUrl: ""
+        },
+        {
+          id: "tam-tuyet-tu-gioi",
+          name: "Tam Tuyệt Tu Giới",
+          subtitle: "Ba Phe · Cố Nhân Tương Tàn",
+          pastry: "Bánh Pía Sầu Riêng Ba Lớp",
+          category: "huyen-ao-mo",
+          character: "Living World · Tu Tiên",
+          description:
+            "Thế giới mở thuần nhập vai cốt truyện tập trung 100% vào diễn biến tâm lý, mưu kế 3 phe và bi kịch cố nhân tương tàn.",
+          tags: ["Tu tiên", "Quyền mưu", "Living World", "Thuần RP"],
           url: "",
           guideUrl: ""
         }
