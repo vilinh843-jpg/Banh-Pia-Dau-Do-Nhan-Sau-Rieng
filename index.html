@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiệm Bánh Char — Thực Đơn Thế Giới Nhập Vai</title>
+  <meta name="description" content="Tiệm bánh nhỏ giữ trọn hương vị các nhân vật và thế giới nhập vai Việt Nam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Tiệm Bánh Char - Trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 15c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+            <path d="M2 15h20"/>
+            <path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>
+            <path d="M12 4v3"/>
+            <path d="M8.5 5.5l1.5 2"/>
+            <path d="M15.5 5.5l-1.5 2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="shopName">Tiệm Bánh Char</span>
+          <span class="brand-sub">Lò bánh nhập vai thủ công</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <span class="open-badge" id="openHours">
+          <span class="open-dot" aria-hidden="true"></span>
+          <span>Đang mở lò</span>
+        </span>
+        <a class="btn-nav" href="#tu-banh">
+          <span>Xem tủ bánh</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"/>
+            <path d="m19 12-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="hero-eyebrow">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2c2 3 4 4.5 4 7.5a4 4 0 1 1-8 0C8 6.5 10 5 12 2Z"/>
+                <path d="M5 20h14"/>
+              </svg>
+              <span>Mẻ bánh mới ra lò · Hương vị Việt</span>
+            </span>
+
+            <h1 class="hero-title" id="heroHeading">
+              Ghé tiệm chọn một <em>chiếc bánh</em>, mở ra cả một thế giới.
+            </h1>
+
+            <p class="hero-desc" id="ownerNote">
+              Mỗi chiếc bánh trên kệ là một nhân vật và thế giới nhập vai riêng — từ bánh flan cà phê đêm mưa đến bánh cốm Hà Nội xưa hay bánh pía tu tiên nhiều tầng vị.
+            </p>
+
+            <div class="hero-stats" aria-label="Thống kê tủ bánh">
+              <div class="stat-chip">
+                <strong id="statTotal">21</strong>
+                <span>món bánh char</span>
+              </div>
+              <div class="stat-chip">
+                <strong id="statReady">0</strong>
+                <span>đã gắn link chơi</span>
+              </div>
+              <div class="stat-chip">
+                <strong>4</strong>
+                <span>tủ hương vị</span>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a class="btn-primary" href="#tu-banh">
+                <span>Khám phá thực đơn</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+              <button class="btn-secondary" type="button" id="randomPickBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v3"/>
+                  <path d="M18.36 5.64 16.24 7.76"/>
+                  <path d="M21 12h-3"/>
+                  <path d="M5.64 5.64 7.76 7.76"/>
+                  <path d="M3 12h3"/>
+                  <circle cx="12" cy="14" r="5"/>
+                </svg>
+                <span>Chủ tiệm gợi ý 1 món</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <!-- Khay bánh Việt Nam minh họa vector -->
+            <svg viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Khay tre oval -->
+              <ellipse cx="160" cy="186" rx="134" ry="38" fill="#F3DFB9" stroke="#C59B5F" stroke-width="2.5"/>
+              <ellipse cx="160" cy="182" rx="120" ry="29" fill="#FAF0DC" stroke="#DFC38F" stroke-width="1.5"/>
+
+              <!-- Lá chuối lót khay -->
+              <path d="M58 175C88 148 168 145 256 172C225 196 122 204 58 175Z" fill="#3B835E"/>
+              <path d="M72 175C120 165 186 164 244 173" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Bánh Cốm xanh buộc lạt đỏ (trái) -->
+              <g transform="translate(64, 114)">
+                <rect x="6" y="18" width="58" height="44" rx="10" fill="#4E9F72" stroke="#2D6A4F" stroke-width="2"/>
+                <rect x="11" y="23" width="48" height="34" rx="7" fill="#6BBF8E"/>
+                <path d="M35 17V63" stroke="#C84B31" stroke-width="3"/>
+                <path d="M5 40H65" stroke="#C84B31" stroke-width="3"/>
+                <circle cx="35" cy="40" r="4.5" fill="#E05A3E"/>
+              </g>
+
+              <!-- Bánh Flan Caramel (giữa cao) -->
+              <g transform="translate(124, 62)">
+                <ellipse cx="44" cy="106" rx="40" ry="12" fill="#FFFDF8" stroke="#D9C29B" stroke-width="2"/>
+                <path d="M16 100L25 56C27 48 61 48 63 56L72 100C72 106 16 106 16 100Z" fill="#FDE68A" stroke="#C5892F" stroke-width="2"/>
+                <path d="M25 56C27 47 61 47 63 56C65 64 56 66 53 74C50 67 42 75 37 68C32 74 23 64 25 56Z" fill="#92400E"/>
+                <path d="M31 55C37 52 50 52 56 55" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Bánh Da Lợn nhiều lớp (phải) -->
+              <g transform="translate(206, 110)">
+                <path d="M8 46L34 26L62 46L34 64L8 46Z" fill="#52A476" stroke="#2D6A4F" stroke-width="1.8"/>
+                <path d="M8 46V54L34 72L62 54V46L34 64L8 46Z" fill="#F4C95D"/>
+                <path d="M8 54V62L34 80L62 62V54L34 72L8 54Z" fill="#3B835E"/>
+                <path d="M8 62V69L34 87L62 69V62L34 80L8 62Z" fill="#E8B443"/>
+              </g>
+
+              <!-- Hơi ấm bốc lên -->
+              <path d="M148 44C144 35 154 29 150 20" stroke="#C59B5F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <path d="M170 40C166 31 176 25 172 16" stroke="#C59B5F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <path d="M190 46C186 38 195 32 191 24" stroke="#C59B5F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            </svg>
+            <p class="hero-visual-caption">Bánh Cốm · Bánh Flan Cà Phê · Bánh Da Lợn Lá Dứa</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="tu-banh" aria-labelledby="menuHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="menuHeading">Tủ Bánh Hôm Nay</h2>
+            <p class="section-subtitle">Chọn tủ hương vị hoặc tìm theo tên char, nhân vật, thể loại bạn muốn ghé thăm.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar" role="region" aria-label="Bộ lọc thực đơn char">
+          <div class="controls-top">
+            <div class="search-wrap">
+              <label class="sr-only" for="searchInput">Tìm kiếm nhân vật hoặc món bánh</label>
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Tìm tên char, nhân vật, món bánh hoặc tag (vd: 1-1, cổ trang, Sài Gòn...)"
+                autocomplete="off"
+              >
+            </div>
+
+            <label class="toggle-ready" for="onlyReadyToggle">
+              <input type="checkbox" id="onlyReadyToggle">
+              <span>Chỉ hiện bánh đã có link</span>
+            </label>
+          </div>
+
+          <div class="category-pills" id="categoryPills" role="group" aria-label="Lọc theo tủ bánh"></div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount">Đang hiển thị 21 món bánh</span>
+        </div>
+
+        <div class="pastry-grid" id="pastryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Tiệm Bánh Char</strong> — Nướng mới mỗi ngày cho các thế giới nhập vai.</span>
+      <span>Muốn gắn hoặc sửa link char? Chỉ cần cập nhật file <code>chars.js</code>.</span>
+    </div>
+  </footer>
+
+  <!-- Modal chi tiết char -->
+  <div class="modal-backdrop" id="charModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="pastry-flavor" id="modalPastry"></span>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="card-character" id="modalCharacter"></p>
+        </div>
+        <button class="modal-close" type="button" id="modalCloseBtn" aria-label="Đóng cửa sổ chi tiết">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <p id="modalDesc" style="margin: 0 0 14px; color: var(--color-ink-secondary);"></p>
+      <ul class="tag-list" id="modalTags"></ul>
+      <div class="modal-note" id="modalNote"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script src="chars.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
