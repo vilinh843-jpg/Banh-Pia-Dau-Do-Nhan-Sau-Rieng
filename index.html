@@ -8,7 +8,884 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --color-bg: #FDF8EE;
+      --color-bg-warm: #FEF3C7;
+      --color-surface: #FFFFFF;
+      --color-surface-soft: #FAF2E1;
+
+      --color-ink: #451A03;
+      --color-ink-secondary: #6B4423;
+      --color-ink-muted: #7C5C42;
+
+      --color-primary: #92400E;
+      --color-primary-hover: #78350F;
+      --color-on-primary: #FFFFFF;
+      --color-secondary: #B45309;
+
+      --color-pandan: #2D6A4F;
+      --color-pandan-soft: #E9F5EE;
+      --color-pandan-border: #B7DEC8;
+
+      --color-border: #EFE2C6;
+      --color-border-strong: #DEC89E;
+      --shadow-card: 0 2px 10px rgba(69, 26, 3, 0.05), 0 1px 2px rgba(69, 26, 3, 0.04);
+      --shadow-card-hover: 0 12px 28px rgba(146, 64, 14, 0.12), 0 2px 6px rgba(69, 26, 3, 0.06);
+      --shadow-modal: 0 24px 60px rgba(69, 26, 3, 0.22);
+
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --container-max: 1180px;
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--color-ink);
+      background-color: var(--color-bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(254, 243, 199, 0.9) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(233, 245, 238, 0.7) 0%, transparent 36%);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(253, 248, 238, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--color-ink);
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--color-primary);
+      color: var(--color-bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(146, 64, 14, 0.22);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--color-ink-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--color-pandan-soft);
+      border: 1px solid var(--color-pandan-border);
+      color: var(--color-pandan);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .open-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-pandan);
+    }
+
+    .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-nav:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 44px 0 36px;
+    }
+
+    .hero-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 40px 44px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-pandan));
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--color-bg-warm);
+      color: var(--color-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: var(--color-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--color-primary);
+    }
+
+    .hero-desc {
+      margin: 0 0 24px;
+      font-size: 1rem;
+      color: var(--color-ink-secondary);
+      max-width: 54ch;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      font-size: 0.85rem;
+      color: var(--color-ink-secondary);
+    }
+
+    .stat-chip strong {
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface);
+      color: var(--color-ink);
+      border-color: var(--color-border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-surface-soft);
+      border-color: var(--color-primary);
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg);
+      border: 1px dashed var(--color-border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+
+    .hero-visual-caption {
+      margin: 10px 0 0;
+      font-size: 0.8rem;
+      color: var(--color-ink-muted);
+      font-weight: 500;
+    }
+
+    .menu-section {
+      padding: 12px 0 68px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      margin: 0 0 4px;
+      color: var(--color-ink);
+    }
+
+    .section-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--color-ink-muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px 10px 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .search-input::placeholder {
+      color: var(--color-ink-muted);
+    }
+
+    .search-input:focus {
+      background: var(--color-surface);
+      border-color: var(--color-primary);
+    }
+
+    .toggle-ready {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-soft);
+      color: var(--color-ink-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-ready input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--color-pandan);
+      cursor: pointer;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-surface);
+      color: var(--color-ink-secondary);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+
+    .pill-count {
+      font-size: 0.76rem;
+      opacity: 0.85;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--color-ink-muted);
+    }
+
+    .pastry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pastry-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .pastry-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--color-border-strong);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pastry-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-status-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-pill.ready {
+      background: var(--color-pandan-soft);
+      color: var(--color-pandan);
+      border: 1px solid var(--color-pandan-border);
+    }
+
+    .status-pill.pending {
+      background: var(--color-bg-warm);
+      color: var(--color-primary);
+      border: 1px solid #F6D88C;
+    }
+
+    .pastry-flavor {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-pandan);
+      margin: 0 0 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      line-height: 1.25;
+      margin: 0 0 4px;
+      color: var(--color-ink);
+    }
+
+    .card-character {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--color-secondary);
+      margin: 0 0 10px;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 0.89rem;
+      color: var(--color-ink-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag-item {
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-soft);
+      color: var(--color-ink-muted);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed var(--color-border);
+    }
+
+    .card-btn-main {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .card-btn-main.is-link {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+
+    .card-btn-main.is-link:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .card-btn-main.is-preview {
+      background: var(--color-surface-soft);
+      color: var(--color-ink);
+      border-color: var(--color-border-strong);
+    }
+
+    .card-btn-main.is-preview:hover {
+      background: var(--color-bg-warm);
+      border-color: var(--color-primary);
+    }
+
+    .card-btn-info {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-surface);
+      color: var(--color-ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .card-btn-info:hover {
+      background: var(--color-surface-soft);
+      color: var(--color-primary);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--color-surface);
+      border: 1px dashed var(--color-border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-display);
+      margin: 0 0 8px;
+    }
+
+    .empty-state p {
+      margin: 0 0 18px;
+      color: var(--color-ink-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(69, 26, 3, 0.5);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-modal);
+      transform: translateY(10px) scale(0.98);
+      transition: transform var(--transition-fast);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--color-bg-warm);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      line-height: 1.2;
+      margin: 6px 0 4px;
+    }
+
+    .modal-note {
+      margin: 16px 0 20px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      font-size: 0.85rem;
+      color: var(--color-ink-secondary);
+    }
+
+    .modal-note code {
+      background: var(--color-bg-warm);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      color: var(--color-primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--color-border);
+      background: var(--color-surface);
+      padding: 28px 0;
+      color: var(--color-ink-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-inner code {
+      background: var(--color-surface-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 1024px) {
+      .pastry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 32px 28px;
+      }
+      .hero-visual {
+        order: -1;
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .open-badge {
+        display: none;
+      }
+      .pastry-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 24px 0 20px;
+      }
+      .hero-card {
+        padding: 24px 20px;
+      }
+      .modal-panel {
+        padding: 22px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -105,17 +982,12 @@
           </div>
 
           <div class="hero-visual" aria-hidden="true">
-            <!-- Khay bánh Việt Nam minh họa vector -->
             <svg viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Khay tre oval -->
               <ellipse cx="160" cy="186" rx="134" ry="38" fill="#F3DFB9" stroke="#C59B5F" stroke-width="2.5"/>
               <ellipse cx="160" cy="182" rx="120" ry="29" fill="#FAF0DC" stroke="#DFC38F" stroke-width="1.5"/>
-
-              <!-- Lá chuối lót khay -->
               <path d="M58 175C88 148 168 145 256 172C225 196 122 204 58 175Z" fill="#3B835E"/>
               <path d="M72 175C120 165 186 164 244 173" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/>
 
-              <!-- Bánh Cốm xanh buộc lạt đỏ (trái) -->
               <g transform="translate(64, 114)">
                 <rect x="6" y="18" width="58" height="44" rx="10" fill="#4E9F72" stroke="#2D6A4F" stroke-width="2"/>
                 <rect x="11" y="23" width="48" height="34" rx="7" fill="#6BBF8E"/>
@@ -124,7 +996,6 @@
                 <circle cx="35" cy="40" r="4.5" fill="#E05A3E"/>
               </g>
 
-              <!-- Bánh Flan Caramel (giữa cao) -->
               <g transform="translate(124, 62)">
                 <ellipse cx="44" cy="106" rx="40" ry="12" fill="#FFFDF8" stroke="#D9C29B" stroke-width="2"/>
                 <path d="M16 100L25 56C27 48 61 48 63 56L72 100C72 106 16 106 16 100Z" fill="#FDE68A" stroke="#C5892F" stroke-width="2"/>
@@ -132,7 +1003,6 @@
                 <path d="M31 55C37 52 50 52 56 55" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
               </g>
 
-              <!-- Bánh Da Lợn nhiều lớp (phải) -->
               <g transform="translate(206, 110)">
                 <path d="M8 46L34 26L62 46L34 64L8 46Z" fill="#52A476" stroke="#2D6A4F" stroke-width="1.8"/>
                 <path d="M8 46V54L34 72L62 54V46L34 64L8 46Z" fill="#F4C95D"/>
@@ -140,7 +1010,6 @@
                 <path d="M8 62V69L34 87L62 69V62L34 80L8 62Z" fill="#E8B443"/>
               </g>
 
-              <!-- Hơi ấm bốc lên -->
               <path d="M148 44C144 35 154 29 150 20" stroke="#C59B5F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
               <path d="M170 40C166 31 176 25 172 16" stroke="#C59B5F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
               <path d="M190 46C186 38 195 32 191 24" stroke="#C59B5F" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
@@ -198,11 +1067,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span><strong>Tiệm Bánh Char</strong> — Nướng mới mỗi ngày cho các thế giới nhập vai.</span>
-      <span>Muốn gắn hoặc sửa link char? Chỉ cần cập nhật file <code>chars.js</code>.</span>
+      <span>Muốn gắn hoặc sửa link char? Tìm mục <code>CHAR_MENU</code> trong file <code>index.html</code>.</span>
     </div>
   </footer>
 
-  <!-- Modal chi tiết char -->
   <div class="modal-backdrop" id="charModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-panel">
       <div class="modal-header">
@@ -226,7 +1094,670 @@
     </div>
   </div>
 
-  <script src="chars.js"></script>
-  <script src="app.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ============================================================
+         DANH SÁCH CHAR (CHỈ CẦN DÁN LINK VÀO TRƯỜNG url: "")
+         ============================================================ */
+      const BAKERY_CONFIG = {
+        shopName: "Tiệm Bánh Char",
+        tagline: "Lò bánh nhỏ giữ trọn hương vị các thế giới nhập vai",
+        openHours: "Mở lò mỗi ngày · 00:00 – 24:00",
+        ownerNote:
+          "Mỗi chiếc bánh trên kệ là một thế giới nhập vai riêng. Chọn vị bạn thích và bước vào câu chuyện nhé."
+      };
+
+      const BAKERY_CATEGORIES = [
+        { id: "all", label: "Tất cả tủ bánh" },
+        { id: "ngot-map-mo", label: "Ngọt & Mập Mờ" },
+        { id: "co-trang-hoai-co", label: "Cổ Trang & Hoài Cổ" },
+        { id: "dam-vi-gay-can", label: "Đậm Vị & Gay Cấn" },
+        { id: "huyen-ao-mo", label: "Huyền Ảo & Thế Giới Mở" }
+      ];
+
+      const CHAR_MENU = [
+        // 1. TỦ BÁNH NGỌT & MẬP MỜ
+        {
+          id: "tang-hai-so-14",
+          name: "Tầng Hai Số 14",
+          subtitle: "Đèn Vàng & Mưa Đêm",
+          pastry: "Bánh Flan Cà Phê Phin",
+          pastryIcon: "flan",
+          category: "ngot-map-mo",
+          character: "Chú Lục Hoài Nam (49 tuổi)",
+          description:
+            "Không gian nhập vai 1-1 ấm áp, tự do giới tính xoay quanh những đêm mưa yên tĩnh dưới ánh đèn vàng bên Chú Lục Hoài Nam.",
+          tags: ["1-1", "AnyPOV", "Chậm nhiệt", "Đêm mưa"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "tang-28-bach-tra",
+          name: "Tầng 28: Bạch Trà & Sung Đen",
+          subtitle: "Văn Phòng Kiến Trúc Vân Tùng",
+          pastry: "Bánh Bông Lan Bạch Trà",
+          pastryIcon: "sponge",
+          category: "ngot-map-mo",
+          character: "Lục Thanh Yến (28 tuổi)",
+          description:
+            "Omegaverse đô thị hiện đại, mối quan hệ cấp trên – cấp dưới ngọt căng chậm nhiệt và đầy bí mật với vị Giám đốc Thiết kế lạnh lùng nguyên tắc.",
+          tags: ["1-1", "Omegaverse", "Công sở", "Chậm nhiệt"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "can-ho-1604",
+          name: "Căn Hộ 1604",
+          subtitle: "Ánh Đèn Khuya",
+          pastry: "Bánh Sữa Tươi Chiên Giòn",
+          pastryIcon: "choux",
+          category: "ngot-map-mo",
+          character: "Thẩm Yến Từ (23 tuổi)",
+          description:
+            "Không gian nhập vai 1-1 tự do giới tính xoay quanh những đêm mưa muộn tại căn hộ tầng 16 bên anh trai của cậu bạn thân chí cốt.",
+          tags: ["1-1", "AnyPOV", "Đô thị", "Gần gũi"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "dieu-khoan-so-0",
+          name: "Điều Khoản Số 0",
+          subtitle: "Hôn Nhân Hiện Đại",
+          pastry: "Bánh Đậu Xanh Hải Dương",
+          pastryIcon: "com",
+          category: "ngot-map-mo",
+          character: "TS. Lục Minh Triết",
+          description:
+            "Cuộc sống chung một mái nhà cùng người chồng nghiên cứu viên mặt lạnh, sống theo bảng tính nhưng luôn chiều bạn bằng những cách thực tế nhất.",
+          tags: ["1-1", "Hôn nhân", "Ngọt dịu", "Đời thường"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "afterhour-saigon",
+          name: "Afterhour Saigon",
+          subtitle: "Velvet 404",
+          pastry: "Bánh Su Kem Cà Phê Sữa Đá",
+          pastryIcon: "choux",
+          category: "ngot-map-mo",
+          character: "Lâm Kỳ Vy / DJ KIRA",
+          description:
+            "Sài Gòn về đêm lúc 00:40 giữa bạn (Dancer) và nữ DJ cuốn hút, lả lơi, khó nắm bắt trong một cuộc chơi mập mờ đầy cám dỗ.",
+          tags: ["1-1", "Sài Gòn", "Mập mờ", "Đêm khuya"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "off-the-record-juhoon",
+          name: "Off The Record",
+          subtitle: "Ngoài Khung Hình · Seoul",
+          pastry: "Bánh Mì Hoa Cúc Mật Ong",
+          pastryIcon: "banhmi",
+          category: "ngot-map-mo",
+          character: "Kim Juhoon (CORTIS)",
+          description:
+            "Câu chuyện thuần nhập vai đời thường tại Seoul từ giai đoạn mập mờ sát ranh giới yêu cho tới những buổi hẹn hò bí mật sau ánh đèn sân khấu.",
+          tags: ["1-1", "Idol", "Đời thường", "Bí mật"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "choi-san-living-world",
+          name: "After The Spotlight",
+          subtitle: "Thế Giới Sống Choi San (ATEEZ)",
+          pastry: "Bánh Kem Bắp Phô Mai",
+          pastryIcon: "sponge",
+          category: "ngot-map-mo",
+          character: "Choi San (ATEEZ)",
+          description:
+            "Thế giới nhập vai thuần tự sự nơi bạn hoàn toàn tự do tạo vai diễn, viết cốt truyện mở màn và sống giữa nhịp điệu rực rỡ của làng giải trí K-pop.",
+          tags: ["Living World", "K-pop", "Tự do", "Thuần RP"],
+          url: "",
+          guideUrl: ""
+        },
+
+        // 2. TỦ BÁNH CỔ TRANG & HOÀI CỔ
+        {
+          id: "pho-cu-nam-xua",
+          name: "Phố Cũ Năm Xưa",
+          subtitle: "Việt Nam 1902",
+          pastry: "Bánh Cốm Hàng Than",
+          pastryIcon: "com",
+          category: "co-trang-hoai-co",
+          character: "Thế Giới Mở · Việt Nam 1902",
+          description:
+            "Thế giới mở thuần nhập vai bối cảnh Việt Nam năm 1902 — không bảng điểm, không xúc xắc, mọi thứ vận hành bằng cảm xúc và lựa chọn tự do.",
+          tags: ["Open World", "Việt Nam 1902", "Hoài cổ", "Thuần RP"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "tap-hoa-2002",
+          name: "Tiệm Tạp Hóa Năm 2002",
+          subtitle: "Thị Trấn Bến Tràm",
+          pastry: "Bánh Da Lợn Lá Dứa",
+          pastryIcon: "dalon",
+          category: "co-trang-hoai-co",
+          character: "Chủ Tiệm Tạp Hóa Bà Năm",
+          description:
+            "Mô phỏng đời sống buôn bán và xóm giềng miền Tây đầu thập niên 2000: xoay xở từ căn tiệm thừa kế của bà nội, nhập sỉ – bán lẻ và mở rộng dịch vụ.",
+          tags: ["Open World", "Miền Tây 2002", "Kinh doanh", "Đời thường"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "lanh-cung-dai-nao-rp",
+          name: "Lãnh Cung Đại Náo",
+          subtitle: "Đại Tuyên Hoàng Triều",
+          pastry: "Bánh Phu Thê (Xu Xê)",
+          pastryIcon: "com",
+          category: "co-trang-hoai-co",
+          character: "Lãnh Đế & Hậu Cung Đại Tuyên",
+          description:
+            "Xuyên không thành phi tần thất sủng, tự do dùng tư duy hiện đại náo loạn cả hậu cung khiến vị Lãnh Đế lạnh lùng nhất thiên hạ phải đau đầu.",
+          tags: ["Cổ trang", "Xuyên không", "Hài hước", "Thuần RP"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "phuong-quyen-luc",
+          name: "Phượng Quyền Lục",
+          subtitle: "Thiên Hạ Nhập Hoài",
+          pastry: "Bánh Trung Thu Hoàng Gia",
+          pastryIcon: "mooncake",
+          category: "co-trang-hoai-co",
+          character: "Nữ Chủ Nắm Đại Quyền",
+          description:
+            "Thế giới mở cổ trang nữ cường nơi bạn nắm đại quyền xoay chuyển triều cục và tự tay xây dựng Hậu Cung / Hậu Viện với cả Nam Phi lẫn Nữ Phi.",
+          tags: ["Cổ trang", "Nữ cường", "Quyền mưu", "Open World"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "cuu-long-da-khuc-1991-rp",
+          name: "Hương Cảng Dạ Khúc 1991",
+          subtitle: "Cửu Long Đèn Đỏ",
+          pastry: "Bánh Tart Trứng Nướng Củi",
+          pastryIcon: "flan",
+          category: "co-trang-hoai-co",
+          character: "Hồng Kông Thập Niên 90",
+          description:
+            "Thế giới mở 100% thuần tự sự giữa ánh đèn neon Cửu Long thập niên 90: tự do chọn xuất thân để sinh tồn, đấu trí, làm ăn hay yêu hận.",
+          tags: ["Open World", "Hồng Kông 90s", "Giang hồ", "Thuần RP"],
+          url: "",
+          guideUrl: ""
+        },
+
+        // 3. TỦ BÁNH ĐẬM VỊ & GAY CẤN
+        {
+          id: "bien-ban-so-07",
+          name: "Biên Bản Số 07",
+          subtitle: "Trinh Thám Hình Sự × Pháp Y",
+          pastry: "Bánh Bò Thốt Nốt Đường Đen",
+          pastryIcon: "mooncake",
+          category: "dam-vi-gay-can",
+          character: "Đội trưởng Cố Cảnh Thâm",
+          description:
+            "Nhập vai Đam Mỹ (BL) thuần cốt truyện: bạn là Pháp y sắc sảo có chút quái dị, buộc phải phối hợp sát sườn cùng Đội trưởng Trọng án kỷ luật thép.",
+          tags: ["BL", "Trinh thám", "Pháp y", "1-1"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "duoi-tan-hoa-nhai",
+          name: "Dưới Tán Hoa Nhài",
+          subtitle: "Hồ Sơ Số 09",
+          pastry: "Bánh In Nhân Đậu Đỏ Hoa Nhài",
+          pastryIcon: "mooncake",
+          category: "dam-vi-gay-can",
+          character: "Thẩm Yến Thanh (沈宴清)",
+          description:
+            "Thế giới thuần nhập vai đô thị u tối xoay quanh một nhân vật duy nhất — nơi mọi căng thẳng, rung động và ranh giới sống – chết do bạn quyết định.",
+          tags: ["1-1", "Đô thị u tối", "Tâm lý", "Thuần RP"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "thuc-khach-gem",
+          name: "Đặc Khu Seongjin",
+          subtitle: "Tiệc Đêm Thực Khách",
+          pastry: "Bánh Tiêu Kẹp Xôi Mặn Khuya",
+          pastryIcon: "banhmi",
+          category: "dam-vi-gay-can",
+          character: "Vùng Cách Ly Seongjin",
+          description:
+            "Sinh tồn 18+ hiện đại Hàn Quốc: bạn là người thường 100% không dị năng, đấu trí từng phút với lũ Thực Khách biết giả giọng và phân thân.",
+          tags: ["Sinh tồn", "Kinh dị", "18+", "Đấu trí"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "dai-hoc-dong-lang",
+          name: "Đại Học Đông Lăng",
+          subtitle: "Đêm Khóa Cổng",
+          pastry: "Bánh Mì Chảo Nóng Hổi",
+          pastryIcon: "banhmi",
+          category: "dam-vi-gay-can",
+          character: "Khuôn Viên Phong Tỏa",
+          description:
+            "Thế giới mở thuần kể chuyện lấy bối cảnh mạt thế xác sống thực tế và cuộc chiến băng nhóm học đường trong khuôn viên đại học bị phong tỏa.",
+          tags: ["Mạt thế", "Học đường", "Sinh tồn", "Open World"],
+          url: "",
+          guideUrl: ""
+        },
+
+        // 4. TỦ BÁNH HUYỀN ẢO & THẾ GIỚI MỞ
+        {
+          id: "dao-quy-gem",
+          name: "Đại Huyền Đạo Quỷ",
+          subtitle: "Thực Ảo Trừ Tà",
+          pastry: "Bánh Trôi Tàu Gừng Nóng",
+          pastryIcon: "troitau",
+          category: "huyen-ao-mo",
+          character: "Dương Gian & Huyễn Giới",
+          description:
+            "Thế giới mở cổ trang nhập vai tự do nơi bạn quyết định con đường tu đạo, trừ tà và sinh tồn giữa ranh giới Dương Gian và Huyễn Giới.",
+          tags: ["Cổ trang", "Trừ tà", "Huyền huyễn", "Open World"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "tam-tuyet-tu-gioi",
+          name: "Tam Tuyệt Tu Giới",
+          subtitle: "Ba Phe · Cố Nhân Tương Tàn",
+          pastry: "Bánh Pía Sầu Riêng Ba Lớp",
+          pastryIcon: "mooncake",
+          category: "huyen-ao-mo",
+          character: "Living World · Tu Tiên",
+          description:
+            "Thế giới mở thuần nhập vai cốt truyện tập trung 100% vào diễn biến tâm lý, mưu kế 3 phe và bi kịch cố nhân tương tàn.",
+          tags: ["Tu tiên", "Quyền mưu", "Living World", "Thuần RP"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "sayonara-hero-rp",
+          name: "Lời Cầu Nguyện Cuối Cùng",
+          subtitle: "Drama · Fantasy · Romance",
+          pastry: "Bánh Cam Đường Mè Trắng",
+          pastryIcon: "troitau",
+          category: "huyen-ao-mo",
+          character: "Hành Trình Phiêu Lưu",
+          description:
+            "Câu chuyện nhập vai tự do giàu cảm xúc, nơi hành trình phiêu lưu, lời thoại và những lựa chọn của riêng bạn dẫn dắt toàn bộ số phận.",
+          tags: ["Fantasy", "Romance", "Drama", "Thuần RP"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "vatstell-rpg",
+          name: "Vatstell Fantasy World",
+          subtitle: "Text-RPG · Ma Pháp & Mê Cung",
+          pastry: "Bánh Xèo Vàng Giòn Thập Cẩm",
+          pastryIcon: "dalon",
+          category: "huyen-ao-mo",
+          character: "Nhánh Tensei / Isekai",
+          description:
+            "Text-RPG thế giới mở kết hợp chiều sâu hệ thống Ma Pháp/Kiếm Phái cùng tinh thần lập tổ đội thám hiểm mê cung — chọn nhánh Tensei hoặc Isekai.",
+          tags: ["Text-RPG", "Isekai", "Ma pháp", "Mê cung"],
+          url: "",
+          guideUrl: ""
+        },
+        {
+          id: "da-gioi-rp",
+          name: "Dã Giới",
+          subtitle: "Bản Năng Sinh Tồn",
+          pastry: "Bánh Ít Lá Gai",
+          pastryIcon: "com",
+          category: "huyen-ao-mo",
+          character: "6 Vùng Sinh Thái Tự Nhiên",
+          description:
+            "Thế giới mở nhập vai động vật thuần tự nhiên: hóa thân thành bất kỳ loài động vật thật nào và tự do sinh tồn giữa 6 hệ sinh thái nối liền nhau.",
+          tags: ["Open World", "Động vật", "Sinh tồn", "Tự nhiên"],
+          url: "",
+          guideUrl: ""
+        }
+      ];
+
+      /* ============================================================
+         LOGIC HIỂN THỊ & TƯƠNG TÁC TIỆM BÁNH
+         ============================================================ */
+      const state = {
+        category: "all",
+        query: "",
+        onlyReady: false
+      };
+
+      let lastFocusedElement = null;
+
+      const PASTRY_SVGS = {
+        flan: `
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <ellipse cx="18" cy="28" rx="13" ry="3.5" fill="#F3DFB9"/>
+            <path d="M9 26L12 13C12.5 10.5 23.5 10.5 24 13L27 26C27 28 9 28 9 26Z" fill="#FCD34D" stroke="#B45309" stroke-width="1.5"/>
+            <path d="M12 13C12.5 10 23.5 10 24 13C24.5 16 21 16.5 20 19C19 16.5 16 19 14.5 16.5C13 18 11.5 15.5 12 13Z" fill="#92400E"/>
+          </svg>`,
+        com: `
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="24" height="20" rx="5" fill="#52A476" stroke="#2D6A4F" stroke-width="1.6"/>
+            <rect x="9" y="11" width="18" height="14" rx="3" fill="#74C69D"/>
+            <path d="M18 8V28M6 18H30" stroke="#C84B31" stroke-width="2"/>
+            <circle cx="18" cy="18" r="2.2" fill="#E05A3E"/>
+          </svg>`,
+        dalon: `
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M7 16L18 9L29 16L18 23L7 16Z" fill="#52A476" stroke="#2D6A4F" stroke-width="1.4"/>
+            <path d="M7 16V20L18 27L29 20V16L18 23L7 16Z" fill="#F4C95D"/>
+            <path d="M7 20V24L18 31L29 24V20L18 27L7 20Z" fill="#3B835E"/>
+          </svg>`,
+        mooncake: `
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="7" y="7" width="22" height="22" rx="7" fill="#D97706" stroke="#92400E" stroke-width="1.6"/>
+            <rect x="11" y="11" width="14" height="14" rx="4" fill="#F59E0B" stroke="#92400E" stroke-width="1.2"/>
+            <circle cx="18" cy="18" r="3" fill="#FEF3C7"/>
+          </svg>`,
+        banhmi: `
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <ellipse cx="18" cy="19" rx="13" ry="8" transform="rotate(-14 18 19)" fill="#E09F3E" stroke="#92400E" stroke-width="1.6"/>
+            <path d="M11 18L15 14M17 17L21 13M22 18L26 14" stroke="#FFFBEB" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`,
+        choux: `
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M7 22C7 14.5 11.8 10 18 10C24.2 10 29 14.5 29 22C29 25.5 24 27.5 18 27.5C12 27.5 7 25.5 7 22Z" fill="#E6A95C" stroke="#92400E" stroke-width="1.6"/>
+            <path d="M10 21C13 19 23 19 26 21" stroke="#FFFBEB" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="18" cy="13" r="1.6" fill="#92400E"/>
+          </svg>`,
+        sponge: `
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M8 14C8 11 12.5 9 18 9C23.5 9 28 11 28 14V24C28 26.5 23.5 28 18 28C12.5 28 8 26.5 8 24V14Z" fill="#FDE68A" stroke="#B45309" stroke-width="1.5"/>
+            <path d="M8 15C11 17 15 15 18 17C21 15 25 17 28 15" stroke="#52A476" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`,
+        troitau: `
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M6 19H30C29.5 25.5 24.5 29 18 29C11.5 29 6.5 25.5 6 19Z" fill="#C68B59" stroke="#78350F" stroke-width="1.5"/>
+            <circle cx="14" cy="17.5" r="4.2" fill="#FFFDF8" stroke="#B45309" stroke-width="1.4"/>
+            <circle cx="22.5" cy="18" r="3.8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.4"/>
+          </svg>`
+      };
+
+      const EXTERNAL_ICON = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" x2="21" y1="14" y2="3"/>
+        </svg>`;
+
+      const INFO_ICON = `
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4"/>
+          <path d="M12 8h.01"/>
+        </svg>`;
+
+      const elShopName = document.getElementById("shopName");
+      const elOwnerNote = document.getElementById("ownerNote");
+      const elStatTotal = document.getElementById("statTotal");
+      const elStatReady = document.getElementById("statReady");
+      const elCategoryPills = document.getElementById("categoryPills");
+      const elSearchInput = document.getElementById("searchInput");
+      const elOnlyReady = document.getElementById("onlyReadyToggle");
+      const elResultsCount = document.getElementById("resultsCount");
+      const elGrid = document.getElementById("pastryGrid");
+      const elRandomBtn = document.getElementById("randomPickBtn");
+
+      const elModal = document.getElementById("charModal");
+      const elModalClose = document.getElementById("modalCloseBtn");
+      const elModalPastry = document.getElementById("modalPastry");
+      const elModalTitle = document.getElementById("modalTitle");
+      const elModalCharacter = document.getElementById("modalCharacter");
+      const elModalDesc = document.getElementById("modalDesc");
+      const elModalTags = document.getElementById("modalTags");
+      const elModalNote = document.getElementById("modalNote");
+      const elModalActions = document.getElementById("modalActions");
+
+      function hasValidUrl(url) {
+        return typeof url === "string" && /^https?:\/\/.+/i.test(url.trim());
+      }
+
+      function normalizeText(str) {
+        return (str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getFilteredMenu() {
+        const q = normalizeText(state.query.trim());
+        return CHAR_MENU.filter((item) => {
+          if (state.category !== "all" && item.category !== state.category) return false;
+          if (state.onlyReady && !hasValidUrl(item.url)) return false;
+          if (!q) return true;
+
+          const haystack = normalizeText(
+            [item.name, item.subtitle, item.pastry, item.character, item.description, ...(item.tags || [])].join(" ")
+          );
+          return haystack.includes(q);
+        });
+      }
+
+      function renderStats() {
+        elShopName.textContent = BAKERY_CONFIG.shopName;
+        elOwnerNote.textContent = BAKERY_CONFIG.ownerNote;
+        elStatTotal.textContent = String(CHAR_MENU.length);
+        elStatReady.textContent = String(CHAR_MENU.filter((item) => hasValidUrl(item.url)).length);
+      }
+
+      function renderCategories() {
+        elCategoryPills.innerHTML = BAKERY_CATEGORIES.map((cat) => {
+          const count =
+            cat.id === "all"
+              ? CHAR_MENU.length
+              : CHAR_MENU.filter((item) => item.category === cat.id).length;
+          const pressed = state.category === cat.id ? "true" : "false";
+          return `
+            <button
+              type="button"
+              class="pill-btn"
+              data-category="${escapeHtml(cat.id)}"
+              aria-pressed="${pressed}"
+            >
+              <span>${escapeHtml(cat.label)}</span>
+              <span class="pill-count">(${count})</span>
+            </button>`;
+        }).join("");
+      }
+
+      function renderCards() {
+        const items = getFilteredMenu();
+        elResultsCount.textContent = `Đang hiển thị ${items.length} / ${CHAR_MENU.length} món bánh`;
+
+        if (items.length === 0) {
+          elGrid.innerHTML = `
+            <div class="empty-state">
+              <h3>Không tìm thấy món bánh phù hợp</h3>
+              <p>Thử đổi từ khóa tìm kiếm hoặc bỏ bộ lọc để xem lại toàn bộ tủ bánh nhé.</p>
+              <button type="button" class="btn-secondary" id="resetFilterBtn">Xem lại toàn bộ tủ bánh</button>
+            </div>`;
+          const resetBtn = document.getElementById("resetFilterBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              state.category = "all";
+              state.query = "";
+              state.onlyReady = false;
+              elSearchInput.value = "";
+              elOnlyReady.checked = false;
+              renderCategories();
+              renderCards();
+            });
+          }
+          return;
+        }
+
+        elGrid.innerHTML = items
+          .map((item) => {
+            const ready = hasValidUrl(item.url);
+            const iconSvg = PASTRY_SVGS[item.pastryIcon] || PASTRY_SVGS.flan;
+            const tagsHtml = (item.tags || [])
+              .slice(0, 4)
+              .map((t) => `<li class="tag-item">${escapeHtml(t)}</li>`)
+              .join("");
+
+            const mainActionHtml = ready
+              ? `<a class="card-btn-main is-link" href="${escapeHtml(item.url.trim())}" target="_blank" rel="noopener noreferrer">
+                   <span>Vào chơi ngay</span>${EXTERNAL_ICON}
+                 </a>`
+              : `<button type="button" class="card-btn-main is-preview" data-open-id="${escapeHtml(item.id)}">
+                   <span>Xem chi tiết món</span>
+                 </button>`;
+
+            return `
+              <article class="pastry-card">
+                <div class="card-top">
+                  <div class="pastry-badge">${iconSvg}</div>
+                  <div class="card-status-group">
+                    <span class="status-pill ${ready ? "ready" : "pending"}">
+                      ${ready ? "Sẵn sàng" : "Sắp gắn link"}
+                    </span>
+                  </div>
+                </div>
+
+                <p class="pastry-flavor">Vị: ${escapeHtml(item.pastry)}</p>
+                <h3 class="card-title">${escapeHtml(item.name)}</h3>
+                <p class="card-character">${escapeHtml(item.character)}</p>
+                <p class="card-desc">${escapeHtml(item.description)}</p>
+
+                <ul class="tag-list" aria-label="Thể loại">${tagsHtml}</ul>
+
+                <div class="card-actions">
+                  ${mainActionHtml}
+                  <button
+                    type="button"
+                    class="card-btn-info"
+                    data-open-id="${escapeHtml(item.id)}"
+                    aria-label="Xem chi tiết ${escapeHtml(item.name)}"
+                    title="Xem chi tiết"
+                  >
+                    ${INFO_ICON}
+                  </button>
+                </div>
+              </article>`;
+          })
+          .join("");
+      }
+
+      function openModal(item) {
+        if (!item) return;
+        lastFocusedElement = document.activeElement;
+
+        const ready = hasValidUrl(item.url);
+        const hasGuide = hasValidUrl(item.guideUrl);
+
+        elModalPastry.textContent = `Món đại diện: ${item.pastry}`;
+        elModalTitle.textContent = item.name;
+        elModalCharacter.textContent = item.subtitle
+          ? `${item.character} · ${item.subtitle}`
+          : item.character;
+        elModalDesc.textContent = item.description;
+        elModalTags.innerHTML = (item.tags || [])
+          .map((t) => `<li class="tag-item">${escapeHtml(t)}</li>`)
+          .join("");
+
+        if (ready) {
+          elModalNote.innerHTML = `Link char đã sẵn sàng. Nhấn nút bên dưới để mở trang nhập vai trong tab mới.`;
+        } else {
+          elModalNote.innerHTML = `Món bánh này chưa gắn link. Mở file <code>index.html</code>, tìm <code>id: "${escapeHtml(item.id)}"</code> và dán link vào mục <code>url: ""</code>.`;
+        }
+
+        const actions = [];
+        if (ready) {
+          actions.push(
+            `<a class="btn-primary" href="${escapeHtml(item.url.trim())}" target="_blank" rel="noopener noreferrer">
+               <span>Mở link char</span>${EXTERNAL_ICON}
+             </a>`
+          );
+        }
+        if (hasGuide) {
+          actions.push(
+            `<a class="btn-secondary" href="${escapeHtml(item.guideUrl.trim())}" target="_blank" rel="noopener noreferrer">
+               <span>Xem hướng dẫn</span>${EXTERNAL_ICON}
+             </a>`
+          );
+        }
+        actions.push(`<button type="button" class="btn-secondary" id="modalDoneBtn">Đóng lại</button>`);
+        elModalActions.innerHTML = actions.join("");
+
+        const doneBtn = document.getElementById("modalDoneBtn");
+        if (doneBtn) doneBtn.addEventListener("click", closeModal);
+
+        elModal.classList.add("is-open");
+        elModal.setAttribute("aria-hidden", "false");
+        elModalClose.focus();
+      }
+
+      function closeModal() {
+        elModal.classList.remove("is-open");
+        elModal.setAttribute("aria-hidden", "true");
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      elCategoryPills.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-category]");
+        if (!btn) return;
+        state.category = btn.getAttribute("data-category");
+        renderCategories();
+        renderCards();
+      });
+
+      elSearchInput.addEventListener("input", (e) => {
+        state.query = e.target.value;
+        renderCards();
+      });
+
+      elOnlyReady.addEventListener("change", (e) => {
+        state.onlyReady = e.target.checked;
+        renderCards();
+      });
+
+      elGrid.addEventListener("click", (e) => {
+        const trigger = e.target.closest("[data-open-id]");
+        if (!trigger) return;
+        const id = trigger.getAttribute("data-open-id");
+        openModal(CHAR_MENU.find((item) => item.id === id));
+      });
+
+      elRandomBtn.addEventListener("click", () => {
+        const pool = getFilteredMenu();
+        const list = pool.length > 0 ? pool : CHAR_MENU;
+        if (list.length === 0) return;
+        openModal(list[Math.floor(Math.random() * list.length)]);
+      });
+
+      elModalClose.addEventListener("click", closeModal);
+      elModal.addEventListener("click", (e) => {
+        if (e.target === elModal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && elModal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      renderStats();
+      renderCategories();
+      renderCards();
+    })();
+  </script>
 </body>
 </html>
