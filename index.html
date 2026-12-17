@@ -1837,8 +1837,7 @@
         {
           tag: "Lệnh Prompt ⚡",
           title: "Lệnh Prompt ⚡",
-          description:
-            "Bộ lệnh prompt tùy chọn (văn phong, điều cần tránh khi AI viết và các quy tắc bổ trợ dùng kèm trong phòng chơi).",
+          description: "",
           url: "https://docs.google.com/document/d/15MRkgIq2xHETjbPaY7usNGh4h84-gdowNwdRb29vd5s/edit?tab=t.glhkfk2rqfb0#heading=h.1dzl6th9w1ke"
         }
         /* Muốn gắn thêm link lệnh prompt mới (văn phong, tránh lặp, v.v.), bỏ ghi chú và nhân bản mẫu dưới:
@@ -2250,12 +2249,13 @@
                  </a>
                </div>`
             : "";
+          const descHtml = pack.description ? `<p>${escapeHtml(pack.description)}</p>` : "";
           return `
             <article class="prompt-pack-card">
               <div>
                 <span class="prompt-pack-tag">${escapeHtml(pack.tag || "Lệnh Prompt ⚡")}</span>
                 <h3>${escapeHtml(pack.title)}</h3>
-                <p>${escapeHtml(pack.description)}</p>
+                ${descHtml}
               </div>
               ${actionHtml}
             </article>`;
