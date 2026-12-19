@@ -2445,12 +2445,12 @@
                   <li class="addon-menu-row">
                     <span>Giữ riêng hoàn toàn (không đăng công khai lên Tiệm Bánh Pía)</span>
                     <span class="addon-menu-dots" aria-hidden="true"></span>
-                    <span class="addon-menu-price">+30% gói</span>
+                    <span class="addon-menu-price">+30% tổng đơn</span>
                   </li>
                   <li class="addon-menu-row">
                     <span>Làm gấp (ưu tiên làm trước, trả trong 24 – 48 giờ)</span>
                     <span class="addon-menu-dots" aria-hidden="true"></span>
-                    <span class="addon-menu-price">+30% gói</span>
+                    <span class="addon-menu-price">+50% tổng đơn</span>
                   </li>
                   <li class="addon-menu-row">
                     <span>Chỉ lấy bộ tài liệu chơi (không cần trang web riêng)</span>
@@ -2501,7 +2501,7 @@
                       <input type="checkbox" id="optRush">
                       <span>Làm gấp (trả trong 24 – 48 giờ)</span>
                     </span>
-                    <span class="addon-menu-price">+30%</span>
+                    <span class="addon-menu-price">+50%</span>
                   </label>
 
                   <label class="slip-check" for="optDoubleChar">
@@ -3350,11 +3350,7 @@
         const tier = TIER_PRICING[tierKey] || TIER_PRICING.openworld;
         const isSingle = tierKey === "single";
         const npcUnitPrice = isSingle ? 5000 : 20000;
-        const pctMultiplier =
-          1 +
-          (elOptPrivate.checked ? 0.3 : 0) +
-          (elOptRush.checked ? 0.3 : 0) +
-          (elOptDoubleChar.checked ? 1 : 0);
+        const charMult = elOptDoubleChar.checked ? 2 : 1;
         const flatDelta =
           (elOptIdea.checked ? 15000 : 0) +
           (elOptHud.checked ? 5000 : 0) +
@@ -3362,9 +3358,13 @@
           (elOptAntiOoc.checked ? 10000 : 0) +
           (elOptNoWeb.checked ? -20000 : 0) +
           extraNpcCount * npcUnitPrice;
+        const orderPctMult =
+          1 +
+          (elOptPrivate.checked ? 0.3 : 0) +
+          (elOptRush.checked ? 0.5 : 0);
 
-        const minTotal = tier.min * pctMultiplier + flatDelta;
-        const maxTotal = tier.max * pctMultiplier + flatDelta;
+        const minTotal = (tier.min * charMult + flatDelta) * orderPctMult;
+        const maxTotal = (tier.max * charMult + flatDelta) * orderPctMult;
         return { tier, npcUnitPrice, minTotal, maxTotal };
       }
 
@@ -3416,7 +3416,7 @@
           const { tier, npcUnitPrice, minTotal, maxTotal } = computeCommissionEstimate();
           const extras = [];
           if (elOptPrivate.checked) extras.push("Giữ riêng không đăng công khai (+30%)");
-          if (elOptRush.checked) extras.push("Làm gấp 24-48 giờ (+30%)");
+          if (elOptRush.checked) extras.push("Làm gấp 24-48 giờ (+50%)");
           if (elOptDoubleChar.checked) extras.push("Thêm 1 nhân vật chính nữa (+100%)");
           if (elOptIdea.checked) extras.push("Sáng tạo & chi tiết hóa ý tưởng (+15k)");
           if (elOptHud.checked) extras.push("Thêm bảng điểm / thanh sinh tồn (+5k)");
