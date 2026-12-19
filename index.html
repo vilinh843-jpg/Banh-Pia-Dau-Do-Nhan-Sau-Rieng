@@ -2342,8 +2342,48 @@
             <!-- KỆ GIA VỊ PHỤ PHÍ & PHIẾU ƯỚC TÍNH -->
             <div class="kitchen-counter-grid">
               <div class="addons-box">
-                <h3>Gia Vị Thêm &amp; Phụ Phí Bếp</h3>
+                <h3>Gia Vị Thêm &amp; Phụ Phí Bếp (Topping)</h3>
                 <ul class="addon-menu-list">
+                  <li class="addon-menu-row">
+                    <span>Thêm 1 nhân vật chính nữa (đối với Gói 1-1)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+100% gói</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Thêm nhân vật phụ (đối với Gói 1-1)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+5.000đ / nhân vật</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Thêm nhân vật phụ chủ chốt (đối với Thế giới mở)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+20.000đ / nhân vật</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Thêm bảng điểm, thanh sinh tồn, bảng theo dõi riêng</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+5.000đ</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Thêm tính năng xem điện thoại, kiểm tra thiện cảm...</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+5.000đ</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Thêm bộ quy tắc giữ đúng tính cách nhân vật (chống lạc giọng)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+10.000đ</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Thêm bản ghép đôi riêng (BL / GL / BG — miễn phí nếu truyện trong sáng)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+10.000đ / bản</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Sáng tạo &amp; chi tiết hóa ý tưởng (khi bạn chưa có cốt truyện sẵn)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">từ 15.000đ</span>
+                  </li>
                   <li class="addon-menu-row">
                     <span>Giữ riêng hoàn toàn (không đăng công khai lên Tiệm Bánh Pía)</span>
                     <span class="addon-menu-dots" aria-hidden="true"></span>
@@ -2353,11 +2393,6 @@
                     <span>Làm gấp (ưu tiên làm trước, trả trong 24 – 48 giờ)</span>
                     <span class="addon-menu-dots" aria-hidden="true"></span>
                     <span class="addon-menu-price">+30% gói</span>
-                  </li>
-                  <li class="addon-menu-row">
-                    <span>Thêm nhân vật phụ có hồ sơ chi tiết</span>
-                    <span class="addon-menu-dots" aria-hidden="true"></span>
-                    <span class="addon-menu-price">+20.000đ / nhân vật</span>
                   </li>
                   <li class="addon-menu-row">
                     <span>Chỉ lấy bộ tài liệu chơi (không cần trang web riêng)</span>
@@ -2375,6 +2410,7 @@
                   <div><strong>Lưu ý minh bạch:</strong> Kịch bản chính (prompt/module), cốt truyện nền và cảnh mở màn
                     được thực hiện khoảng <strong>80% bằng AI</strong>, <strong>20% còn lại do mình tự chỉnh sửa và thêm
                       thắt bằng viết tay</strong> để đảm bảo đúng ý bạn.</div>
+                  <div><strong>Tùy chọn cảnh thân mật:</strong> Tùy theo yêu cầu của bạn — có thể chọn <strong>trong sáng</strong>, <strong>nhẹ nhàng 16+</strong> (lãng mạn nhẹ, chuyển cảnh mờ / fade-to-black), hoặc <strong>trưởng thành 18+</strong> (điều kiện bắt buộc: toàn bộ nhân vật đều từ 18 tuổi trở lên).</div>
                   <div><strong>Hủy đơn giữa chừng:</strong> Nếu hủy sau khi đã chốt ý tưởng và bắt đầu thực hiện, khoản
                     cọc 50% sẽ không được hoàn lại.</div>
                 </div>
@@ -2392,7 +2428,7 @@
                   </select>
                 </div>
 
-                <span class="slip-label">2. Chọn thêm tùy chọn / phụ phí</span>
+                <span class="slip-label">2. Chọn thêm topping / phụ phí</span>
                 <div class="slip-checks">
                   <label class="slip-check" for="optPrivate">
                     <span class="slip-check-left">
@@ -2410,6 +2446,46 @@
                     <span class="addon-menu-price">+30%</span>
                   </label>
 
+                  <label class="slip-check" for="optDoubleChar">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optDoubleChar">
+                      <span>Thêm 1 nhân vật chính nữa (Gói 1-1)</span>
+                    </span>
+                    <span class="addon-menu-price">+100%</span>
+                  </label>
+
+                  <label class="slip-check" for="optIdea">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optIdea">
+                      <span>Sáng tạo &amp; chi tiết hóa ý tưởng</span>
+                    </span>
+                    <span class="addon-menu-price">+15k</span>
+                  </label>
+
+                  <label class="slip-check" for="optHud">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optHud">
+                      <span>Thêm bảng điểm / thanh sinh tồn</span>
+                    </span>
+                    <span class="addon-menu-price">+5k</span>
+                  </label>
+
+                  <label class="slip-check" for="optPhone">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optPhone">
+                      <span>Xem điện thoại / kiểm tra thiện cảm</span>
+                    </span>
+                    <span class="addon-menu-price">+5k</span>
+                  </label>
+
+                  <label class="slip-check" for="optAntiOoc">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optAntiOoc">
+                      <span>Quy tắc chống lạc tính cách nhân vật</span>
+                    </span>
+                    <span class="addon-menu-price">+10k</span>
+                  </label>
+
                   <label class="slip-check" for="optNoWeb">
                     <span class="slip-check-left">
                       <input type="checkbox" id="optNoWeb">
@@ -2420,7 +2496,7 @@
                 </div>
 
                 <div class="npc-stepper">
-                  <span>Thêm nhân vật phụ (+20k / nhân vật)</span>
+                  <span id="npcStepperLabel">Thêm nhân vật phụ (+20k / nhân vật)</span>
                   <div class="npc-stepper-controls">
                     <button type="button" class="npc-step-btn" id="npcMinusBtn"
                       aria-label="Giảm số nhân vật phụ">−</button>
@@ -3172,7 +3248,13 @@
       const elTierSelect = document.getElementById("tierSelect");
       const elOptPrivate = document.getElementById("optPrivate");
       const elOptRush = document.getElementById("optRush");
+      const elOptDoubleChar = document.getElementById("optDoubleChar");
+      const elOptIdea = document.getElementById("optIdea");
+      const elOptHud = document.getElementById("optHud");
+      const elOptPhone = document.getElementById("optPhone");
+      const elOptAntiOoc = document.getElementById("optAntiOoc");
       const elOptNoWeb = document.getElementById("optNoWeb");
+      const elNpcStepperLabel = document.getElementById("npcStepperLabel");
       const elNpcMinus = document.getElementById("npcMinusBtn");
       const elNpcPlus = document.getElementById("npcPlusBtn");
       const elNpcVal = document.getElementById("npcCountVal");
@@ -3187,27 +3269,51 @@
       }
 
       function computeCommissionEstimate() {
-        const tier = TIER_PRICING[elTierSelect.value] || TIER_PRICING.openworld;
-        const pctMultiplier = 1 + (elOptPrivate.checked ? 0.3 : 0) + (elOptRush.checked ? 0.3 : 0);
+        const tierKey = elTierSelect.value;
+        const tier = TIER_PRICING[tierKey] || TIER_PRICING.openworld;
+        const isSingle = tierKey === "single";
+        const npcUnitPrice = isSingle ? 5000 : 20000;
+        const pctMultiplier =
+          1 +
+          (elOptPrivate.checked ? 0.3 : 0) +
+          (elOptRush.checked ? 0.3 : 0) +
+          (elOptDoubleChar.checked ? 1 : 0);
         const flatDelta =
+          (elOptIdea.checked ? 15000 : 0) +
+          (elOptHud.checked ? 5000 : 0) +
+          (elOptPhone.checked ? 5000 : 0) +
+          (elOptAntiOoc.checked ? 10000 : 0) +
           (elOptNoWeb.checked ? -20000 : 0) +
-          extraNpcCount * 20000;
+          extraNpcCount * npcUnitPrice;
 
         const minTotal = tier.min * pctMultiplier + flatDelta;
         const maxTotal = tier.max * pctMultiplier + flatDelta;
-        return { tier, minTotal, maxTotal };
+        return { tier, npcUnitPrice, minTotal, maxTotal };
       }
 
       function updateOrderSlip() {
         if (!elTierSelect) return;
-        const { minTotal, maxTotal } = computeCommissionEstimate();
+        const { npcUnitPrice, minTotal, maxTotal } = computeCommissionEstimate();
+        if (elNpcStepperLabel) {
+          elNpcStepperLabel.textContent = `Thêm nhân vật phụ (+${npcUnitPrice / 1000}k / nhân vật)`;
+        }
         elNpcVal.textContent = String(extraNpcCount);
         elSlipTotal.textContent = `${formatVnd(minTotal)} – ${formatVnd(maxTotal)}`;
         elSlipDeposit.textContent = `Cọc 50% khi chốt ý tưởng: ${formatVnd(minTotal * 0.5)} – ${formatVnd(maxTotal * 0.5)}`;
       }
 
       if (elTierSelect) {
-        [elTierSelect, elOptPrivate, elOptRush, elOptNoWeb].forEach((el) => {
+        [
+          elTierSelect,
+          elOptPrivate,
+          elOptRush,
+          elOptDoubleChar,
+          elOptIdea,
+          elOptHud,
+          elOptPhone,
+          elOptAntiOoc,
+          elOptNoWeb
+        ].forEach((el) => {
           el.addEventListener("change", updateOrderSlip);
         });
 
@@ -3230,12 +3336,17 @@
         });
 
         elCopySlipBtn.addEventListener("click", () => {
-          const { tier, minTotal, maxTotal } = computeCommissionEstimate();
+          const { tier, npcUnitPrice, minTotal, maxTotal } = computeCommissionEstimate();
           const extras = [];
           if (elOptPrivate.checked) extras.push("Giữ riêng không đăng công khai (+30%)");
           if (elOptRush.checked) extras.push("Làm gấp 24-48 giờ (+30%)");
+          if (elOptDoubleChar.checked) extras.push("Thêm 1 nhân vật chính nữa (+100%)");
+          if (elOptIdea.checked) extras.push("Sáng tạo & chi tiết hóa ý tưởng (+15k)");
+          if (elOptHud.checked) extras.push("Thêm bảng điểm / thanh sinh tồn (+5k)");
+          if (elOptPhone.checked) extras.push("Xem điện thoại / kiểm tra thiện cảm (+5k)");
+          if (elOptAntiOoc.checked) extras.push("Quy tắc chống lạc tính cách nhân vật (+10k)");
           if (elOptNoWeb.checked) extras.push("Chỉ lấy tài liệu, không cần trang web riêng (-20k)");
-          if (extraNpcCount > 0) extras.push(`Thêm ${extraNpcCount} nhân vật phụ (+${formatVnd(extraNpcCount * 20000)})`);
+          if (extraNpcCount > 0) extras.push(`Thêm ${extraNpcCount} nhân vật phụ (+${formatVnd(extraNpcCount * npcUnitPrice)})`);
 
           const slipText = [
             "[PHIẾU ĐẶT HÀNG — TIỆM BÁNH PÍA]",
@@ -3243,6 +3354,7 @@
             `- Tùy chọn thêm: ${extras.length ? extras.join(", ") : "Không có"}`,
             `- Ước tính tổng: ${formatVnd(minTotal)} – ${formatVnd(maxTotal)} (Cọc 50%: ${formatVnd(minTotal * 0.5)} – ${formatVnd(maxTotal * 0.5)})`,
             "- Ý tưởng nhân vật / thế giới: [ghi ý tưởng của bạn]",
+            "- Mức độ cảnh thân mật mong muốn (Trong sáng / 16+ nhẹ nhàng chuyển cảnh mờ / 18+ nhân vật đều trên 18 tuổi): [chọn 1]",
             "- Ghi chú thêm (nếu có): [ghi yêu cầu]"
           ].join("\n");
 
