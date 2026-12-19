@@ -2355,8 +2355,8 @@
                   <span class="tier-code">Gói 01 · 1 nhân vật</span>
                 </div>
                 <h3 class="tier-name">Bánh Lẻ 1-1</h3>
-                <p class="tier-price">80.000đ – 120.000đ</p>
-                <p class="tier-subnote">Không cần trang web riêng được giảm 20.000đ</p>
+                <p class="tier-price">100.000đ</p>
+                <p class="tier-subnote">Không cần trang web riêng chỉ còn 80.000đ</p>
                 <ul class="tier-features">
                   <li>Trọn bộ 5 tài liệu: Kịch bản chính cho AI, Cảnh mở màn, Plot nền, Hướng dẫn chơi &amp; Lệnh
                     chuyển phòng chat không mất ký ức.</li>
@@ -2373,7 +2373,7 @@
                   <span class="tier-ribbon">Đặt nhiều nhất</span>
                 </div>
                 <h3 class="tier-name">Hộp Thế Giới Mở</h3>
-                <p class="tier-price">150.000đ – 250.000đ</p>
+                <p class="tier-price">200.000đ</p>
                 <p class="tier-subnote">Phù hợp thế giới sống động, nhiều địa điểm &amp; phe phái</p>
                 <ul class="tier-features">
                   <li>Đầy đủ trọn bộ Gói 01 + xây dựng nhiều địa điểm, luật lệ thế giới và các phe phái.</li>
@@ -2390,7 +2390,7 @@
                   <span class="tier-code">Gói 03 · Quy mô lớn</span>
                 </div>
                 <h3 class="tier-name">Mâm Đại Tiệc</h3>
-                <p class="tier-price">300.000đ – 450.000đ</p>
+                <p class="tier-price">350.000đ</p>
                 <p class="tier-subnote">Thế giới rất lớn, có luật chơi riêng hoặc mưu kế nhiều tầng</p>
                 <ul class="tier-features">
                   <li>Kịch bản chuyên sâu quy mô lớn, hỗ trợ luật chơi riêng (chỉ số, tổ đội, nhiệm vụ, quyền mưu).</li>
@@ -2480,9 +2480,9 @@
                 <div class="slip-field">
                   <label class="slip-label" for="tierSelect">1. Chọn gói bạn muốn đặt</label>
                   <select id="tierSelect" class="slip-select">
-                    <option value="single">Gói 01: Bánh Lẻ 1-1 (80k – 120k)</option>
-                    <option value="openworld" selected>Gói 02: Hộp Thế Giới Mở (150k – 250k)</option>
-                    <option value="mega">Gói 03: Mâm Đại Tiệc (300k – 450k)</option>
+                    <option value="single">Gói 01: Bánh Lẻ 1-1 (100.000đ)</option>
+                    <option value="openworld" selected>Gói 02: Hộp Thế Giới Mở (200.000đ)</option>
+                    <option value="mega">Gói 03: Mâm Đại Tiệc (350.000đ)</option>
                   </select>
                 </div>
 
@@ -2566,10 +2566,10 @@
 
                 <div class="slip-total-box">
                   <div class="slip-total-row">
-                    <span class="slip-total-label">Tạm tính trọn gói</span>
-                    <span class="slip-total-price" id="slipTotalPrice">150.000đ – 250.000đ</span>
+                    <span class="slip-total-label">Tổng cộng trọn gói</span>
+                    <span class="slip-total-price" id="slipTotalPrice">200.000đ</span>
                   </div>
-                  <p class="slip-deposit-note" id="slipDepositNote">Cọc 50% khi chốt ý tưởng: 75.000đ – 125.000đ</p>
+                  <p class="slip-deposit-note" id="slipDepositNote">Cọc 50% khi chốt ý tưởng: 100.000đ</p>
                 </div>
 
                 <button type="button" class="btn-primary" id="copyOrderSlipBtn" style="width: 100%;">
@@ -3317,9 +3317,9 @@
          PHIẾU ƯỚC TÍNH GIÁ COMMISSION (BẾP ĐẶT BÁNH RIÊNG)
          ============================================================ */
       const TIER_PRICING = {
-        single: { label: "Gói 01: Bánh Lẻ 1-1", min: 80000, max: 120000 },
-        openworld: { label: "Gói 02: Hộp Thế Giới Mở", min: 150000, max: 250000 },
-        mega: { label: "Gói 03: Mâm Đại Tiệc", min: 300000, max: 450000 }
+        single: { label: "Gói 01: Bánh Lẻ 1-1", price: 100000 },
+        openworld: { label: "Gói 02: Hộp Thế Giới Mở", price: 200000 },
+        mega: { label: "Gói 03: Mâm Đại Tiệc", price: 350000 }
       };
 
       const elTierSelect = document.getElementById("tierSelect");
@@ -3363,20 +3363,19 @@
           (elOptPrivate.checked ? 0.3 : 0) +
           (elOptRush.checked ? 0.5 : 0);
 
-        const minTotal = (tier.min * charMult + flatDelta) * orderPctMult;
-        const maxTotal = (tier.max * charMult + flatDelta) * orderPctMult;
-        return { tier, npcUnitPrice, minTotal, maxTotal };
+        const total = (tier.price * charMult + flatDelta) * orderPctMult;
+        return { tier, npcUnitPrice, total };
       }
 
       function updateOrderSlip() {
         if (!elTierSelect) return;
-        const { npcUnitPrice, minTotal, maxTotal } = computeCommissionEstimate();
+        const { npcUnitPrice, total } = computeCommissionEstimate();
         if (elNpcStepperLabel) {
           elNpcStepperLabel.textContent = `Thêm nhân vật phụ (+${npcUnitPrice / 1000}k / nhân vật)`;
         }
         elNpcVal.textContent = String(extraNpcCount);
-        elSlipTotal.textContent = `${formatVnd(minTotal)} – ${formatVnd(maxTotal)}`;
-        elSlipDeposit.textContent = `Cọc 50% khi chốt ý tưởng: ${formatVnd(minTotal * 0.5)} – ${formatVnd(maxTotal * 0.5)}`;
+        elSlipTotal.textContent = formatVnd(total);
+        elSlipDeposit.textContent = `Cọc 50% khi chốt ý tưởng: ${formatVnd(total * 0.5)}`;
       }
 
       if (elTierSelect) {
@@ -3413,7 +3412,7 @@
         });
 
         elCopySlipBtn.addEventListener("click", () => {
-          const { tier, npcUnitPrice, minTotal, maxTotal } = computeCommissionEstimate();
+          const { tier, npcUnitPrice, total } = computeCommissionEstimate();
           const extras = [];
           if (elOptPrivate.checked) extras.push("Giữ riêng không đăng công khai (+30%)");
           if (elOptRush.checked) extras.push("Làm gấp 24-48 giờ (+50%)");
@@ -3427,9 +3426,9 @@
 
           const slipText = [
             "[PHIẾU ĐẶT HÀNG — TIỆM BÁNH PÍA]",
-            `- Gói chọn: ${tier.label}`,
+            `- Gói chọn: ${tier.label} (${formatVnd(tier.price)})`,
             `- Tùy chọn thêm: ${extras.length ? extras.join(", ") : "Không có"}`,
-            `- Ước tính tổng: ${formatVnd(minTotal)} – ${formatVnd(maxTotal)} (Cọc 50%: ${formatVnd(minTotal * 0.5)} – ${formatVnd(maxTotal * 0.5)})`,
+            `- Tổng cộng: ${formatVnd(total)} (Cọc 50%: ${formatVnd(total * 0.5)})`,
             "- Ý tưởng nhân vật / thế giới: [ghi ý tưởng của bạn]",
             "- Mức độ cảnh thân mật mong muốn (Trong sáng / 16+ nhẹ nhàng chuyển cảnh mờ / 18+ nhân vật đều trên 18 tuổi): [chọn 1]",
             "- Ghi chú thêm (nếu có): [ghi yêu cầu]"
