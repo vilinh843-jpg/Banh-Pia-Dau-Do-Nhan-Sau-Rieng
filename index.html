@@ -2438,11 +2438,6 @@
                     <span class="addon-menu-price">+10.000đ</span>
                   </li>
                   <li class="addon-menu-row">
-                    <span>Làm thêm phiên bản BL / GL / BG khác cho cùng nhân vật (Gói 1-1 — miễn phí nếu plot trong sáng)</span>
-                    <span class="addon-menu-dots" aria-hidden="true"></span>
-                    <span class="addon-menu-price">+10.000đ / bản</span>
-                  </li>
-                  <li class="addon-menu-row">
                     <span>Sáng tạo &amp; chi tiết hóa ý tưởng (khi bạn chưa có plot sẵn)</span>
                     <span class="addon-menu-dots" aria-hidden="true"></span>
                     <span class="addon-menu-price">từ 15.000đ</span>
@@ -2545,14 +2540,6 @@
                     <span class="slip-check-left">
                       <input type="checkbox" id="optAntiOoc">
                       <span>Quy tắc chống lạc tính cách nhân vật</span>
-                    </span>
-                    <span class="addon-menu-price">+10k</span>
-                  </label>
-
-                  <label class="slip-check" for="optExtraVer">
-                    <span class="slip-check-left">
-                      <input type="checkbox" id="optExtraVer">
-                      <span>Làm thêm bản BL / GL / BG khác (Gói 1-1)</span>
                     </span>
                     <span class="addon-menu-price">+10k</span>
                   </label>
@@ -3343,7 +3330,6 @@
       const elOptHud = document.getElementById("optHud");
       const elOptPhone = document.getElementById("optPhone");
       const elOptAntiOoc = document.getElementById("optAntiOoc");
-      const elOptExtraVer = document.getElementById("optExtraVer");
       const elOptNoWeb = document.getElementById("optNoWeb");
       const elNpcStepperLabel = document.getElementById("npcStepperLabel");
       const elNpcMinus = document.getElementById("npcMinusBtn");
@@ -3374,7 +3360,6 @@
           (elOptHud.checked ? 5000 : 0) +
           (elOptPhone.checked ? 5000 : 0) +
           (elOptAntiOoc.checked ? 10000 : 0) +
-          (elOptExtraVer.checked ? 10000 : 0) +
           (elOptNoWeb.checked ? -20000 : 0) +
           extraNpcCount * npcUnitPrice;
 
@@ -3404,7 +3389,6 @@
           elOptHud,
           elOptPhone,
           elOptAntiOoc,
-          elOptExtraVer,
           elOptNoWeb
         ].forEach((el) => {
           el.addEventListener("change", updateOrderSlip);
@@ -3438,7 +3422,6 @@
           if (elOptHud.checked) extras.push("Thêm bảng điểm / thanh sinh tồn (+5k)");
           if (elOptPhone.checked) extras.push("Xem điện thoại / kiểm tra thiện cảm (+5k)");
           if (elOptAntiOoc.checked) extras.push("Quy tắc chống lạc tính cách nhân vật (+10k)");
-          if (elOptExtraVer.checked) extras.push("Làm thêm bản BL / GL / BG khác (+10k)");
           if (elOptNoWeb.checked) extras.push("Chỉ lấy tài liệu, không cần trang web riêng (-20k)");
           if (extraNpcCount > 0) extras.push(`Thêm ${extraNpcCount} nhân vật phụ (+${formatVnd(extraNpcCount * npcUnitPrice)})`);
 
