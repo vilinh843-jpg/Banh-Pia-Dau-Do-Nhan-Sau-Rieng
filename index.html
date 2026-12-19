@@ -2295,7 +2295,7 @@
                 <p class="tier-price">80.000đ – 120.000đ</p>
                 <p class="tier-subnote">Không cần trang web riêng được giảm 20.000đ</p>
                 <ul class="tier-features">
-                  <li>Trọn bộ 5 tài liệu: Kịch bản chính cho AI, Cảnh mở màn, Cốt truyện nền, Hướng dẫn chơi &amp; Lệnh
+                  <li>Trọn bộ 5 tài liệu: Kịch bản chính cho AI, Cảnh mở màn, Plot nền, Hướng dẫn chơi &amp; Lệnh
                     chuyển phòng chat không mất ký ức.</li>
                   <li>Có sẵn khung tạo hồ sơ nhân vật của bạn, giữ kín bí mật riêng để AI không tự đoán trước.</li>
                   <li>Bảng nhật ký gập gọn đẹp mắt cuối mỗi lượt (theo dõi giờ giấc, địa điểm, tâm trạng).</li>
@@ -2375,12 +2375,12 @@
                     <span class="addon-menu-price">+10.000đ</span>
                   </li>
                   <li class="addon-menu-row">
-                    <span>Thêm bản ghép đôi riêng (BL / GL / BG — miễn phí nếu truyện trong sáng)</span>
+                    <span>Tách riêng thêm bản ghép đôi BL / GL / BG (cho Gói 1-1 — miễn phí nếu plot trong sáng)</span>
                     <span class="addon-menu-dots" aria-hidden="true"></span>
                     <span class="addon-menu-price">+10.000đ / bản</span>
                   </li>
                   <li class="addon-menu-row">
-                    <span>Sáng tạo &amp; chi tiết hóa ý tưởng (khi bạn chưa có cốt truyện sẵn)</span>
+                    <span>Sáng tạo &amp; chi tiết hóa ý tưởng (khi bạn chưa có plot sẵn)</span>
                     <span class="addon-menu-dots" aria-hidden="true"></span>
                     <span class="addon-menu-price">từ 15.000đ</span>
                   </li>
@@ -2407,7 +2407,7 @@
                   <div><strong>Hỗ trợ chỉnh sửa:</strong> Sau khi gửi toàn bộ gói, bạn có <strong>4 ngày</strong> để
                     trải nghiệm, đưa ra ý kiến và được hỗ trợ chỉnh sửa văn phong, chi tiết hay cách phản hồi của nhân
                     vật.</div>
-                  <div><strong>Lưu ý minh bạch:</strong> Kịch bản chính (prompt/module), cốt truyện nền và cảnh mở màn
+                  <div><strong>Lưu ý minh bạch:</strong> Kịch bản chính (prompt/module), plot nền và cảnh mở màn
                     được thực hiện khoảng <strong>80% bằng AI</strong>, <strong>20% còn lại do mình tự chỉnh sửa và thêm
                       thắt bằng viết tay</strong> để đảm bảo đúng ý bạn.</div>
                   <div><strong>Tùy chọn cảnh thân mật:</strong> Tùy theo yêu cầu của bạn — có thể chọn <strong>trong sáng</strong>, <strong>nhẹ nhàng 16+</strong> (lãng mạn nhẹ, chuyển cảnh mờ / fade-to-black), hoặc <strong>trưởng thành 18+</strong> (điều kiện bắt buộc: toàn bộ nhân vật đều từ 18 tuổi trở lên).</div>
@@ -2482,6 +2482,14 @@
                     <span class="slip-check-left">
                       <input type="checkbox" id="optAntiOoc">
                       <span>Quy tắc chống lạc tính cách nhân vật</span>
+                    </span>
+                    <span class="addon-menu-price">+10k</span>
+                  </label>
+
+                  <label class="slip-check" for="optExtraVer">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optExtraVer">
+                      <span>Tách thêm bản BL / GL / BG riêng (Gói 1-1)</span>
                     </span>
                     <span class="addon-menu-price">+10k</span>
                   </label>
@@ -3253,6 +3261,7 @@
       const elOptHud = document.getElementById("optHud");
       const elOptPhone = document.getElementById("optPhone");
       const elOptAntiOoc = document.getElementById("optAntiOoc");
+      const elOptExtraVer = document.getElementById("optExtraVer");
       const elOptNoWeb = document.getElementById("optNoWeb");
       const elNpcStepperLabel = document.getElementById("npcStepperLabel");
       const elNpcMinus = document.getElementById("npcMinusBtn");
@@ -3283,6 +3292,7 @@
           (elOptHud.checked ? 5000 : 0) +
           (elOptPhone.checked ? 5000 : 0) +
           (elOptAntiOoc.checked ? 10000 : 0) +
+          (elOptExtraVer.checked ? 10000 : 0) +
           (elOptNoWeb.checked ? -20000 : 0) +
           extraNpcCount * npcUnitPrice;
 
@@ -3312,6 +3322,7 @@
           elOptHud,
           elOptPhone,
           elOptAntiOoc,
+          elOptExtraVer,
           elOptNoWeb
         ].forEach((el) => {
           el.addEventListener("change", updateOrderSlip);
@@ -3345,6 +3356,7 @@
           if (elOptHud.checked) extras.push("Thêm bảng điểm / thanh sinh tồn (+5k)");
           if (elOptPhone.checked) extras.push("Xem điện thoại / kiểm tra thiện cảm (+5k)");
           if (elOptAntiOoc.checked) extras.push("Quy tắc chống lạc tính cách nhân vật (+10k)");
+          if (elOptExtraVer.checked) extras.push("Tách thêm bản BL / GL / BG riêng (+10k)");
           if (elOptNoWeb.checked) extras.push("Chỉ lấy tài liệu, không cần trang web riêng (-20k)");
           if (extraNpcCount > 0) extras.push(`Thêm ${extraNpcCount} nhân vật phụ (+${formatVnd(extraNpcCount * npcUnitPrice)})`);
 
