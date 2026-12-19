@@ -1417,6 +1417,470 @@
       }
     }
 
+    /* ============================================================
+       BẾP ĐẶT BÁNH RIÊNG — BẢNG GIÁ COMMISSION & TÍNH PHỤ PHÍ
+       ============================================================ */
+    .commission-section {
+      padding: 12px 0 76px;
+    }
+
+    .kitchen-board {
+      position: relative;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Delicate artisan bakery awning stripe at top of kitchen board */
+    .kitchen-awning {
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--color-primary) 0 28px,
+        var(--color-bg-warm) 28px 56px
+      );
+      border-bottom: 2px solid var(--color-border-strong);
+    }
+
+    .kitchen-header {
+      position: relative;
+      background: #35180A;
+      color: #FFFDF8;
+      padding: 28px 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 3px double #C99D66;
+    }
+
+    .kitchen-header-left {
+      max-width: 620px;
+    }
+
+    .kitchen-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(240, 165, 149, 0.55);
+      background: rgba(184, 51, 42, 0.28);
+      color: #FFD9D2;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .kitchen-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      margin: 0 0 6px;
+      color: #FFFDF8;
+    }
+
+    .kitchen-header p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #EBD8C0;
+    }
+
+    .kitchen-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255, 253, 248, 0.07);
+      border: 1px dashed rgba(201, 157, 102, 0.55);
+      font-size: 0.82rem;
+      color: #F5E6D3;
+      min-width: 210px;
+    }
+
+    .kitchen-meta strong {
+      color: #FCD38D;
+    }
+
+    .kitchen-body {
+      padding: 30px 34px 34px;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .tier-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 22px 22px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .tier-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--color-primary);
+    }
+
+    .tier-card.is-popular {
+      background: var(--color-surface);
+      border: 2px solid var(--color-pandan);
+      box-shadow: 0 10px 26px rgba(42, 100, 73, 0.1);
+    }
+
+    .tier-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tier-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--color-ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tier-ribbon {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--color-pandan-soft);
+      border: 1px solid var(--color-pandan-border);
+      color: var(--color-pandan);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      margin: 0 0 6px;
+      color: var(--color-ink);
+    }
+
+    .tier-price {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--color-seal);
+      margin: 0 0 4px;
+    }
+
+    .tier-subnote {
+      font-size: 0.8rem;
+      color: var(--color-ink-muted);
+      margin: 0 0 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--color-border-strong);
+    }
+
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .tier-features li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--color-ink-secondary);
+      line-height: 1.5;
+    }
+
+    .tier-features li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+
+    .tier-pick-btn {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-surface);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .tier-pick-btn:hover,
+    .tier-card.is-popular .tier-pick-btn {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+
+    .tier-card.is-popular .tier-pick-btn:hover {
+      background: var(--color-primary-hover);
+    }
+
+    /* BOTTOM 2-COLUMN: ADD-ONS MENU + LIVE ORDER SLIP */
+    .kitchen-counter-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .addons-box,
+    .order-slip {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .addons-box h3,
+    .order-slip h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin: 0 0 14px;
+      color: var(--color-ink);
+    }
+
+    .addon-menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .addon-menu-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.87rem;
+      color: var(--color-ink-secondary);
+    }
+
+    .addon-menu-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--color-border-strong);
+      min-width: 24px;
+    }
+
+    .addon-menu-price {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-seal);
+      white-space: nowrap;
+    }
+
+    .addon-menu-price.is-discount {
+      color: var(--color-pandan);
+    }
+
+    .kitchen-rules {
+      padding-top: 16px;
+      border-top: 1px dashed var(--color-border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--color-ink-secondary);
+    }
+
+    .kitchen-rules strong {
+      color: var(--color-ink);
+    }
+
+    /* LIVE ORDER SLIP (PHIẾU ƯỚC TÍNH) */
+    .order-slip {
+      background: var(--color-surface);
+      border-style: dashed;
+    }
+
+    .slip-field {
+      margin-bottom: 14px;
+    }
+
+    .slip-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-ink-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .slip-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .slip-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .slip-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      font-size: 0.85rem;
+      color: var(--color-ink-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .slip-check-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .slip-check input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .npc-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      font-size: 0.85rem;
+      color: var(--color-ink-secondary);
+      margin-bottom: 16px;
+    }
+
+    .npc-stepper-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .npc-step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-surface);
+      color: var(--color-ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .npc-step-btn:hover {
+      background: var(--color-bg-warm);
+    }
+
+    .npc-count-val {
+      min-width: 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--color-ink);
+    }
+
+    .slip-total-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border-strong);
+      margin-bottom: 14px;
+    }
+
+    .slip-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .slip-total-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--color-ink-secondary);
+    }
+
+    .slip-total-price {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--color-seal);
+    }
+
+    .slip-deposit-note {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      color: var(--color-ink-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+      .kitchen-counter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kitchen-header {
+        padding: 22px 20px;
+      }
+      .kitchen-body {
+        padding: 22px 18px 24px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -1447,6 +1911,7 @@
         <a class="nav-link" href="#huong-dan">Hướng dẫn XML &amp; HTML</a>
         <a class="nav-link" href="#lenh-tuy-chon">Tổng hợp link</a>
         <a class="nav-link" href="#tu-banh">Thực đơn tiệm bánh</a>
+        <a class="nav-link" href="#bang-gia">Đặt bánh riêng</a>
       </nav>
 
       <a class="btn-nav" href="#tu-banh">
@@ -1789,6 +2254,197 @@
         </div>
 
         <div class="pastry-grid" id="pastryGrid"></div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ornament-divider" aria-hidden="true"><span class="ornament-diamond"></span></div>
+    </div>
+
+    <!-- BẾP ĐẶT BÁNH RIÊNG: BẢNG GIÁ COMMISSION -->
+    <section class="commission-section" id="bang-gia" aria-labelledby="commissionHeading">
+      <div class="container">
+        <div class="kitchen-board">
+          <div class="kitchen-awning" aria-hidden="true"></div>
+
+          <div class="kitchen-header">
+            <div class="kitchen-header-left">
+              <span class="kitchen-stamp">Bếp Nướng Riêng · Commission Worldbuilding</span>
+              <h2 id="commissionHeading">Bảng Giá Đặt Nướng Thế Giới Riêng</h2>
+              <p>
+                Đặt làm bộ thế giới nhập vai thủ công theo đúng ý bạn — trọn bộ tài liệu AI Studio, hệ thống XML hồ sơ &amp; ký ức, khung HTML trực quan và tặng kèm website riêng chạy mượt trên GitHub.
+              </p>
+            </div>
+            <div class="kitchen-meta">
+              <span>Trả bánh dự kiến: <strong>2 – 7 ngày</strong></span>
+              <span>Chỉnh sửa miễn phí: <strong>2 lần</strong></span>
+              <span>Hình thức: <strong>Cọc 50% khi chốt dàn ý</strong></span>
+            </div>
+          </div>
+
+          <div class="kitchen-body">
+            <!-- 3 GÓI NƯỚNG RIÊNG -->
+            <div class="tier-grid">
+              <article class="tier-card">
+                <div class="tier-badge-row">
+                  <span class="tier-code">Gói 01 · Char lẻ</span>
+                </div>
+                <h3 class="tier-name">Bánh Lẻ 1-1</h3>
+                <p class="tier-price">80.000đ – 120.000đ</p>
+                <p class="tier-subnote">Không lấy web riêng được trừ 20.000đ</p>
+                <ul class="tier-features">
+                  <li>Full 5 file: System All-in-One, First Message, Backstory, Player Guide &amp; Lệnh Chuyển Sinh.</li>
+                  <li>Tích hợp khối XML <code>&lt;character_profile&gt;</code> và <code>&lt;story_memory&gt;</code> / <code>&lt;game_state&gt;</code>.</li>
+                  <li>Khung thông báo Markdown thuần &amp; Nhật ký HTML gập gọn cuối lượt.</li>
+                  <li>Kèm 01 website <code>index.html</code> (1 file duy nhất) giới thiệu &amp; tạo hồ sơ riêng.</li>
+                </ul>
+                <button type="button" class="tier-pick-btn" data-select-tier="single">Chọn gói vào phiếu tính</button>
+              </article>
+
+              <article class="tier-card is-popular">
+                <div class="tier-badge-row">
+                  <span class="tier-code">Gói 02 · Open World</span>
+                  <span class="tier-ribbon">Đặt nhiều nhất</span>
+                </div>
+                <h3 class="tier-name">Hộp Thế Giới Mở</h3>
+                <p class="tier-price">150.000đ – 250.000đ</p>
+                <p class="tier-subnote">Phù hợp thế giới sống, nhiều bối cảnh &amp; phe phái</p>
+                <ul class="tier-features">
+                  <li>Đầy đủ trọn bộ Gói 01 + xây dựng nhiều địa điểm, luật thế giới và phe phái.</li>
+                  <li>Dàn 3 – 8 NPC chủ chốt có tính cách, động cơ, bí mật và quan hệ đan xen.</li>
+                  <li>Hệ thống <code>&lt;game_state&gt;</code> + khung HTML HUD theo dõi mạch thế giới.</li>
+                  <li>Test hội thoại kỹ trước khi xuất lò + tặng kèm website <code>index.html</code> riêng.</li>
+                </ul>
+                <button type="button" class="tier-pick-btn" data-select-tier="openworld">Chọn gói vào phiếu tính</button>
+              </article>
+
+              <article class="tier-card">
+                <div class="tier-badge-row">
+                  <span class="tier-code">Gói 03 · Đại dự án</span>
+                </div>
+                <h3 class="tier-name">Mâm Đại Tiệc</h3>
+                <p class="tier-price">300.000đ – 450.000đ</p>
+                <p class="tier-subnote">Thế giới quy mô lớn, cơ chế RPG hoặc mưu kế sâu</p>
+                <ul class="tier-features">
+                  <li>System Prompt quy mô lớn (&gt;50KB), hỗ trợ cơ chế chỉ số, tổ đội hoặc nhiều tầng quyền mưu.</li>
+                  <li>Dàn NPC mở rộng &amp; hệ thống sự kiện phân nhánh theo lựa chọn người chơi.</li>
+                  <li>Kiểm tra kỹ chống bug prompt, chống lạc giọng nhân vật qua nhiều lượt dài.</li>
+                  <li>Website <code>index.html</code> thiết kế riêng theo đúng chủ đề thế giới của bạn.</li>
+                </ul>
+                <button type="button" class="tier-pick-btn" data-select-tier="mega">Chọn gói vào phiếu tính</button>
+              </article>
+            </div>
+
+            <!-- KỆ GIA VỊ PHỤ PHÍ & PHIẾU ƯỚC TÍNH -->
+            <div class="kitchen-counter-grid">
+              <div class="addons-box">
+                <h3>Gia Vị Thêm &amp; Phụ Phí Bếp</h3>
+                <ul class="addon-menu-list">
+                  <li class="addon-menu-row">
+                    <span>Giữ riêng hoàn toàn (Private — không đăng lên Tiệm Bánh Pía)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+30% gói</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Làm gấp (Ưu tiên nướng trước, trả trong 24 – 48h)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+30% gói</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Bản dịch song ngữ (Anh – Việt)</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+50.000đ</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Thêm NPC phụ có hồ sơ chi tiết</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price">+20.000đ / NPC</span>
+                  </li>
+                  <li class="addon-menu-row">
+                    <span>Không cần làm website <code>index.html</code> riêng</span>
+                    <span class="addon-menu-dots" aria-hidden="true"></span>
+                    <span class="addon-menu-price is-discount">-20.000đ</span>
+                  </li>
+                </ul>
+
+                <div class="kitchen-rules">
+                  <div><strong>Quy trình đặt bánh:</strong> Nhắn ý tưởng &rarr; Mình gửi 8–12 câu hỏi chốt dàn ý &rarr; Cọc 50% &rarr; Nướng &amp; test kỹ &rarr; Thanh toán 50% còn lại &amp; bàn giao full file.</div>
+                  <div><strong>Chế độ nội dung:</strong> Nhận cả SFW lẫn NSFW 18+ đồng thuận (khách tự ghi rõ ranh giới/điều cần tránh khi đặt).</div>
+                  <div><strong>Bảo hành chỉnh sửa:</strong> Miễn phí sửa tối đa 2 lần cho lỗi prompt, văn phong hoặc chi tiết nhỏ.</div>
+                </div>
+              </div>
+
+              <div class="order-slip" aria-label="Phiếu ước tính giá đặt bánh">
+                <h3>Phiếu Ước Tính Nhanh</h3>
+
+                <div class="slip-field">
+                  <label class="slip-label" for="tierSelect">1. Chọn gói nướng</label>
+                  <select id="tierSelect" class="slip-select">
+                    <option value="single">Gói 01: Bánh Lẻ 1-1 (80k – 120k)</option>
+                    <option value="openworld" selected>Gói 02: Hộp Thế Giới Mở (150k – 250k)</option>
+                    <option value="mega">Gói 03: Mâm Đại Tiệc (300k – 450k)</option>
+                  </select>
+                </div>
+
+                <span class="slip-label">2. Chọn thêm gia vị / phụ phí</span>
+                <div class="slip-checks">
+                  <label class="slip-check" for="optPrivate">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optPrivate">
+                      <span>Giữ riêng (Private)</span>
+                    </span>
+                    <span class="addon-menu-price">+30%</span>
+                  </label>
+
+                  <label class="slip-check" for="optRush">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optRush">
+                      <span>Làm gấp (24 – 48h)</span>
+                    </span>
+                    <span class="addon-menu-price">+30%</span>
+                  </label>
+
+                  <label class="slip-check" for="optBilingual">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optBilingual">
+                      <span>Bản song ngữ Anh – Việt</span>
+                    </span>
+                    <span class="addon-menu-price">+50k</span>
+                  </label>
+
+                  <label class="slip-check" for="optNoWeb">
+                    <span class="slip-check-left">
+                      <input type="checkbox" id="optNoWeb">
+                      <span>Chỉ lấy file (không làm web)</span>
+                    </span>
+                    <span class="addon-menu-price is-discount">-20k</span>
+                  </label>
+                </div>
+
+                <div class="npc-stepper">
+                  <span>Thêm NPC phụ (+20k / NPC)</span>
+                  <div class="npc-stepper-controls">
+                    <button type="button" class="npc-step-btn" id="npcMinusBtn" aria-label="Giảm số NPC thêm">−</button>
+                    <span class="npc-count-val" id="npcCountVal">0</span>
+                    <button type="button" class="npc-step-btn" id="npcPlusBtn" aria-label="Tăng số NPC thêm">+</button>
+                  </div>
+                </div>
+
+                <div class="slip-total-box">
+                  <div class="slip-total-row">
+                    <span class="slip-total-label">Tạm tính trọn gói</span>
+                    <span class="slip-total-price" id="slipTotalPrice">150.000đ – 250.000đ</span>
+                  </div>
+                  <p class="slip-deposit-note" id="slipDepositNote">Cọc 50% khi chốt dàn ý: 75.000đ – 125.000đ</p>
+                </div>
+
+                <button type="button" class="btn-primary" id="copyOrderSlipBtn" style="width: 100%;">
+                  <span>Sao chép phiếu đặt bánh để gửi chủ tiệm</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -2503,6 +3159,109 @@
       renderStats();
       renderCategories();
       renderCards();
+
+      /* ============================================================
+         PHIẾU ƯỚC TÍNH GIÁ COMMISSION (BẾP ĐẶT BÁNH RIÊNG)
+         ============================================================ */
+      const TIER_PRICING = {
+        single: { label: "Gói 01: Bánh Lẻ 1-1", min: 80000, max: 120000 },
+        openworld: { label: "Gói 02: Hộp Thế Giới Mở", min: 150000, max: 250000 },
+        mega: { label: "Gói 03: Mâm Đại Tiệc", min: 300000, max: 450000 }
+      };
+
+      const elTierSelect = document.getElementById("tierSelect");
+      const elOptPrivate = document.getElementById("optPrivate");
+      const elOptRush = document.getElementById("optRush");
+      const elOptBilingual = document.getElementById("optBilingual");
+      const elOptNoWeb = document.getElementById("optNoWeb");
+      const elNpcMinus = document.getElementById("npcMinusBtn");
+      const elNpcPlus = document.getElementById("npcPlusBtn");
+      const elNpcVal = document.getElementById("npcCountVal");
+      const elSlipTotal = document.getElementById("slipTotalPrice");
+      const elSlipDeposit = document.getElementById("slipDepositNote");
+      const elCopySlipBtn = document.getElementById("copyOrderSlipBtn");
+
+      let extraNpcCount = 0;
+
+      function formatVnd(amount) {
+        return Math.max(0, Math.round(amount / 1000) * 1000).toLocaleString("vi-VN") + "đ";
+      }
+
+      function computeCommissionEstimate() {
+        const tier = TIER_PRICING[elTierSelect.value] || TIER_PRICING.openworld;
+        const pctMultiplier = 1 + (elOptPrivate.checked ? 0.3 : 0) + (elOptRush.checked ? 0.3 : 0);
+        const flatDelta =
+          (elOptBilingual.checked ? 50000 : 0) +
+          (elOptNoWeb.checked ? -20000 : 0) +
+          extraNpcCount * 20000;
+
+        const minTotal = tier.min * pctMultiplier + flatDelta;
+        const maxTotal = tier.max * pctMultiplier + flatDelta;
+        return { tier, minTotal, maxTotal };
+      }
+
+      function updateOrderSlip() {
+        if (!elTierSelect) return;
+        const { minTotal, maxTotal } = computeCommissionEstimate();
+        elNpcVal.textContent = String(extraNpcCount);
+        elSlipTotal.textContent = `${formatVnd(minTotal)} – ${formatVnd(maxTotal)}`;
+        elSlipDeposit.textContent = `Cọc 50% khi chốt dàn ý: ${formatVnd(minTotal * 0.5)} – ${formatVnd(maxTotal * 0.5)}`;
+      }
+
+      if (elTierSelect) {
+        [elTierSelect, elOptPrivate, elOptRush, elOptBilingual, elOptNoWeb].forEach((el) => {
+          el.addEventListener("change", updateOrderSlip);
+        });
+
+        elNpcMinus.addEventListener("click", () => {
+          extraNpcCount = Math.max(0, extraNpcCount - 1);
+          updateOrderSlip();
+        });
+
+        elNpcPlus.addEventListener("click", () => {
+          extraNpcCount = Math.min(20, extraNpcCount + 1);
+          updateOrderSlip();
+        });
+
+        document.querySelectorAll("[data-select-tier]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            elTierSelect.value = btn.getAttribute("data-select-tier");
+            updateOrderSlip();
+            elTierSelect.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+
+        elCopySlipBtn.addEventListener("click", () => {
+          const { tier, minTotal, maxTotal } = computeCommissionEstimate();
+          const extras = [];
+          if (elOptPrivate.checked) extras.push("Giữ riêng (Private +30%)");
+          if (elOptRush.checked) extras.push("Làm gấp 24-48h (+30%)");
+          if (elOptBilingual.checked) extras.push("Song ngữ Anh - Việt (+50k)");
+          if (elOptNoWeb.checked) extras.push("Không cần web riêng (-20k)");
+          if (extraNpcCount > 0) extras.push(`Thêm ${extraNpcCount} NPC phụ (+${formatVnd(extraNpcCount * 20000)})`);
+
+          const slipText = [
+            "[PHIẾU ĐẶT BÁNH RIÊNG — TIỆM BÁNH PÍA]",
+            `- Gói chọn: ${tier.label}`,
+            `- Phụ phí / tùy chọn: ${extras.length ? extras.join(", ") : "Không có"}`,
+            `- Ước tính tổng: ${formatVnd(minTotal)} – ${formatVnd(maxTotal)} (Cọc 50%: ${formatVnd(minTotal * 0.5)} – ${formatVnd(maxTotal * 0.5)})`,
+            "- Ý tưởng thế giới / nhân vật: [điền ý tưởng của bạn]",
+            "- Chế độ nội dung (SFW / NSFW) & điều cần tránh: [điền yêu cầu]"
+          ].join("\n");
+
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(slipText).then(() => {
+              const old = elCopySlipBtn.textContent;
+              elCopySlipBtn.textContent = "Đã sao chép phiếu đặt bánh!";
+              setTimeout(() => {
+                elCopySlipBtn.textContent = old;
+              }, 1800);
+            });
+          }
+        });
+
+        updateOrderSlip();
+      }
     })();
   </script>
 </body>
