@@ -1861,6 +1861,69 @@
       color: var(--color-ink-muted);
     }
 
+    .contact-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .contact-btn:hover {
+      background: var(--color-bg-warm);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .footer-contact {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-contact a,
+    .footer-contact button {
+      background: none;
+      border: 0;
+      padding: 0;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-contact a:hover,
+    .footer-contact button:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .contact-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 1024px) {
       .tier-grid {
         grid-template-columns: 1fr;
@@ -2375,7 +2438,7 @@
                     <span class="addon-menu-price">+10.000đ</span>
                   </li>
                   <li class="addon-menu-row">
-                    <span>Tách riêng thêm bản ghép đôi BL / GL / BG (cho Gói 1-1 — miễn phí nếu plot trong sáng)</span>
+                    <span>Làm thêm phiên bản BL / GL / BG khác cho cùng nhân vật (Gói 1-1 — miễn phí nếu plot trong sáng)</span>
                     <span class="addon-menu-dots" aria-hidden="true"></span>
                     <span class="addon-menu-price">+10.000đ / bản</span>
                   </li>
@@ -2489,7 +2552,7 @@
                   <label class="slip-check" for="optExtraVer">
                     <span class="slip-check-left">
                       <input type="checkbox" id="optExtraVer">
-                      <span>Tách thêm bản BL / GL / BG riêng (Gói 1-1)</span>
+                      <span>Làm thêm bản BL / GL / BG khác (Gói 1-1)</span>
                     </span>
                     <span class="addon-menu-price">+10k</span>
                   </label>
@@ -2525,6 +2588,20 @@
                 <button type="button" class="btn-primary" id="copyOrderSlipBtn" style="width: 100%;">
                   <span>Sao chép phiếu đặt hàng để gửi chủ tiệm</span>
                 </button>
+
+                <div class="contact-row" aria-label="Kênh liên hệ đặt hàng">
+                  <a
+                    class="contact-btn"
+                    href="https://www.facebook.com/profile.php?id=61559881723833"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Nhắn Facebook Page</span>
+                  </a>
+                  <button type="button" class="contact-btn" data-copy-discord="zhangg_w">
+                    <span>Discord: zhangg_w</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -2536,7 +2613,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span><strong>Tiệm Bánh Pía</strong> — Có mặt tại Việt Nam · Nướng mới mỗi ngày.</span>
-      <span>Giữ trọn hương vị các thế giới nhập vai thủ công.</span>
+      <span class="footer-contact">
+        <span>Liên hệ:</span>
+        <a href="https://www.facebook.com/profile.php?id=61559881723833" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+        <span aria-hidden="true">·</span>
+        <button type="button" data-copy-discord="zhangg_w">Discord: zhangg_w</button>
+      </span>
     </div>
   </footer>
 
@@ -3356,7 +3438,7 @@
           if (elOptHud.checked) extras.push("Thêm bảng điểm / thanh sinh tồn (+5k)");
           if (elOptPhone.checked) extras.push("Xem điện thoại / kiểm tra thiện cảm (+5k)");
           if (elOptAntiOoc.checked) extras.push("Quy tắc chống lạc tính cách nhân vật (+10k)");
-          if (elOptExtraVer.checked) extras.push("Tách thêm bản BL / GL / BG riêng (+10k)");
+          if (elOptExtraVer.checked) extras.push("Làm thêm bản BL / GL / BG khác (+10k)");
           if (elOptNoWeb.checked) extras.push("Chỉ lấy tài liệu, không cần trang web riêng (-20k)");
           if (extraNpcCount > 0) extras.push(`Thêm ${extraNpcCount} nhân vật phụ (+${formatVnd(extraNpcCount * npcUnitPrice)})`);
 
@@ -3383,6 +3465,20 @@
 
         updateOrderSlip();
       }
+
+      document.querySelectorAll("[data-copy-discord]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const handle = btn.getAttribute("data-copy-discord");
+          if (!navigator.clipboard || !handle) return;
+          navigator.clipboard.writeText(handle).then(() => {
+            const old = btn.textContent;
+            btn.textContent = `Đã sao chép: ${handle}`;
+            setTimeout(() => {
+              btn.textContent = old;
+            }, 1600);
+          });
+        });
+      });
     })();
   </script>
 </body>
