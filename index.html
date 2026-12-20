@@ -1251,7 +1251,7 @@
     .modal-panel {
       position: relative;
       width: 100%;
-      max-width: 540px;
+      max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--color-surface);
@@ -1317,6 +1317,32 @@
       border: 1px solid var(--color-border);
       font-size: 0.85rem;
       color: var(--color-ink-secondary);
+    }
+
+    .modal-backstory {
+      margin: 14px 0 16px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--color-surface-soft);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-seal);
+    }
+
+    .modal-backstory-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-seal);
+      margin-bottom: 6px;
+    }
+
+    .modal-backstory p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--color-ink);
     }
 
     .modal-note code {
@@ -2679,6 +2705,10 @@
       </div>
 
       <p id="modalDesc" style="margin: 0 0 14px; color: var(--color-ink-secondary);"></p>
+      <div class="modal-backstory" id="modalBackstoryWrap">
+        <span class="modal-backstory-label">Bối cảnh &amp; Plot nền</span>
+        <p id="modalBackstory"></p>
+      </div>
       <ul class="tag-list" id="modalTags"></ul>
       <div class="modal-note" id="modalNote"></div>
       <div class="modal-actions" id="modalActions"></div>
@@ -2738,6 +2768,7 @@
           character: "Lâm Kỳ Vy / DJ KIRA",
           description:
             "Sài Gòn về đêm lúc 00:40 giữa bạn (Dancer) và nữ DJ cuốn hút, lả lơi, khó nắm bắt trong một cuộc chơi mập mờ đầy cám dỗ.",
+          backstory: "Khi các tuyến đường lớn quanh Quận 1 bắt đầu vãn xe sau 11 giờ đêm, một Sài Gòn khác mới thật sự thức dậy. Ẩn mình trên tầng 3 khu chung cư cũ trong con hẻm thông giữa Tôn Thất Đạm và Thái Văn Lung là Velvet 404 — nơi nhịp bass trầm, khói rượu và ánh mắt lả lơi của DJ KIRA cuốn bạn vào đêm Thứ Sáu lúc 00:40 đầy mập mờ.",
           tags: ["1-1", "Sài Gòn", "Mập mờ", "Đêm khuya"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214tMHGJ-vu6Ko9itFs2Tn-aUz-hKcS5eC%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2751,6 +2782,7 @@
           character: "Chú Lục Hoài Nam (49 tuổi)",
           description:
             "Không gian nhập vai 1-1 ấm áp, tự do giới tính xoay quanh những đêm mưa yên tĩnh dưới ánh đèn vàng bên Chú Lục Hoài Nam.",
+          backstory: "Nép mình bên rìa quận Ba Đình gần Hồ Tây (Hà Nội) là Phố Trầm Hương rợp tán xà cừ già. Trên tầng hai của ngôi nhà số 14, dưới ánh đèn vàng ấm áp giữa cơn mưa đêm, chú Lục Hoài Nam (49 tuổi) giữ một khoảng lặng dịu dàng — nơi vẻ từng trải trầm tĩnh lại ẩn giấu những khoảnh khắc rất dễ mềm lòng.",
           tags: ["1-1", "AnyPOV", "Chậm nhiệt", "Đêm mưa"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221EYAuRrevvxxGw0X2sZdLCbAks92MDzC6%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2764,6 +2796,7 @@
           character: "Lục Thanh Yến (28 tuổi)",
           description:
             "Omegaverse đô thị hiện đại, mối quan hệ cấp trên – cấp dưới ngọt căng chậm nhiệt và đầy bí mật với vị Giám đốc Thiết kế lạnh lùng nguyên tắc.",
+          backstory: "Giữa đô thị Omegaverse hiện đại tại Tòa Tháp Vân Tùng (Thượng Hải), đêm mưa tăng ca cuối thu đưa bạn quẹt thẻ thang máy lên Tầng 28. Sau cánh cửa văn phòng kiến trúc im ắng là Lục Thanh Yến (28 tuổi) — vị Giám đốc Thiết kế lạnh lùng nguyên tắc, mang mùi bạch trà lẫn sung đen khó cưỡng.",
           tags: ["1-1", "Omegaverse", "Công sở", "Chậm nhiệt"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221LKWQChL_VKtAHIfjdXN8Gf5-x5Rt1CQJ%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2777,6 +2810,7 @@
           character: "Thẩm Yến Từ (23 tuổi)",
           description:
             "Không gian nhập vai 1-1 tự do giới tính xoay quanh những đêm mưa muộn tại căn hộ tầng 16 bên anh trai của cậu bạn thân chí cốt.",
+          backstory: "Cách cổng Tây khu đại học mười phút đi bộ là chung cư Ngô Đồng Uyển dọc đại lộ ngô đồng già ở Thượng Hải. Cuối thu đầu đông trời đổ mưa lạnh, cánh cửa tầng 16 mở ra căn hộ ngập ánh đèn khuya — nơi bạn chạm mặt Thẩm Yến Từ (23 tuổi), anh trai của cậu bạn thân chí cốt.",
           tags: ["1-1", "AnyPOV", "Đô thị", "Gần gũi"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221Qdtyj-2XeQDQDuuUXSGpqRi4Ivdz2oIP%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2790,6 +2824,7 @@
           character: "TS. Lục Minh Triết",
           description:
             "Cuộc sống chung một mái nhà cùng người chồng nghiên cứu viên mặt lạnh, sống theo bảng tính nhưng luôn chiều bạn bằng những cách thực tế nhất.",
+          backstory: "Tại căn hộ tầng 18 khu An Hòa, bản hợp đồng hôn nhân 2 năm chính thức vận hành giữa bạn và Tiến sĩ Lục Minh Triết (31 tuổi) — Trưởng nhóm nghiên cứu Vật liệu Polymer mặt lạnh, sống nguyên tắc theo từng bảng tính nhưng lại chăm sóc vợ bằng những hành động thực tế đến bất ngờ.",
           tags: ["1-1", "Hôn nhân", "Ngọt dịu", "Đời thường"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221aRkwFmURmB-EQlWi2I6k-xh6n6Iv6bph%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2803,6 +2838,7 @@
           character: "Kim Juhoon (CORTIS)",
           description:
             "Câu chuyện thuần nhập vai đời thường tại Seoul từ giai đoạn mập mờ sát ranh giới yêu cho tới những buổi hẹn hò bí mật sau ánh đèn sân khấu.",
+          backstory: "Tháng 8/2025 tại Seoul, nhóm nhạc nam 5 thành viên CORTIS ra mắt dưới ánh đèn rực rỡ. Phía sau lịch trình dày đặc và ống kính truyền thông là những khoảng lặng đời thường giữa bạn và Kim Juhoon — bắt đầu từ ranh giới mập mờ sát cạnh tình yêu cho tới những buổi hẹn hò bí mật.",
           tags: ["1-1", "Idol", "Đời thường", "Bí mật"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221nicVcyomOezlwnNWenrAsD9ap-K_O_nT%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2816,6 +2852,7 @@
           character: "Choi San (ATEEZ)",
           description:
             "Thế giới nhập vai thuần tự sự nơi bạn hoàn toàn tự do tạo vai diễn, viết cốt truyện mở màn và sống giữa nhịp điệu rực rỡ của làng giải trí K-pop.",
+          backstory: "Không bị đóng khung vào một vai diễn có sẵn, thế giới sống After The Spotlight mở ra nhịp điệu rực rỡ của làng giải trí K-pop cùng Choi San và ATEEZ — từ sân khấu rực ánh đèn đến những khoảnh khắc đời thường ấm áp sau cánh cửa hậu trường.",
           tags: ["Living World", "K-pop", "Tự do", "Thuần RP"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221ki6_WetjkmQMFdCzzKEq5bqtH4jch1aO%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2831,6 +2868,7 @@
           character: "Thế Giới Mở · Việt Nam 1902",
           description:
             "Thế giới mở thuần nhập vai bối cảnh Việt Nam năm 1902 — không bảng điểm, không xúc xắc, mọi thứ vận hành bằng cảm xúc và lựa chọn tự do.",
+          backstory: "Một sáng mùa thu năm Nhâm Dần (1902), bạn mở mắt giữa mùi khói rơm hòa hương trà sen, tiếng guốc mộc lộc cộc trên vỉa hè lát gạch nghiêng và tiếng chuông leng keng phố cũ. Không chỉ số, không xúc xắc — mọi ngã rẽ của Việt Nam đầu thế kỷ 20 nằm trọn trong lựa chọn của bạn.",
           tags: ["Open World", "Việt Nam 1902", "Hoài cổ", "Thuần RP"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221pLEjaeXh8S6-eMwwIEmWBsfECM14khFR%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2844,6 +2882,7 @@
           character: "Chủ Tiệm Tạp Hóa Bà Năm",
           description:
             "Mô phỏng đời sống buôn bán và xóm giềng miền Tây đầu thập niên 2000: xoay xở từ căn tiệm thừa kế của bà nội, nhập sỉ – bán lẻ và mở rộng dịch vụ.",
+          backstory: "Tháng 5 năm 2002 tại Thị Trấn Bến Tràm, nơi ngã ba lộ đan gần bến đò miền Tây. Nắng gió ven sông, tiếng máy đuôi tôm từ sáng sớm và cuốn sổ ghi nợ nhàu nát của bà nội mở ra cuộc sống tự tay xoay xở từ căn tiệm tạp hóa nhỏ thừa kế, nhập sỉ – bán lẻ và gắn bó cùng xóm giềng.",
           tags: ["Open World", "Miền Tây 2002", "Kinh doanh", "Đời thường"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221SOqdjI8qmkYUjyYUmdfuMPV9XYV7R18Z%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2857,6 +2896,7 @@
           character: "Nữ Chủ Nắm Đại Quyền",
           description:
             "Thế giới mở cổ trang nữ cường nơi bạn nắm đại quyền xoay chuyển triều cục và tự tay xây dựng Hậu Cung / Hậu Viện với cả Nam Phi lẫn Nữ Phi.",
+          backstory: "Ba trăm năm trước, Thái Tổ Nữ Đế dựng nên Chu Tước Hoàng Triều (Đại Chu) và khắc Phượng Luật lên bia đá Thái Miếu: nữ tử nắm quyền khoa cử, binh phù và ngôi cửu ngũ. Bước lên điện vàng hay ngồi sau án thư quyền khuynh triều dã, bạn tự tay xoay chuyển triều cục và xây dựng Hậu Viện với cả Nam Phi lẫn Nữ Phi.",
           tags: ["Cổ trang", "Nữ cường", "Quyền mưu", "Open World"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221tOjMqX7QpC9J9-BHKyfz4HJyUny1hGxn%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2870,6 +2910,7 @@
           character: "Lãnh Đế & Hậu Cung Đại Tuyên",
           description:
             "Xuyên không thành phi tần thất sủng, tự do dùng tư duy hiện đại náo loạn cả hậu cung khiến vị Lãnh Đế lạnh lùng nhất thiên hạ phải đau đầu.",
+          backstory: "Năm Tuyên Cảnh thứ 5 tại Đại Tuyên Hoàng Triều, bên trong tường đỏ ngói lưu ly của Tử Thần Cung là những cuộc đấu đá không tiếng súng và bầu không khí lạnh lẽo kỳ lạ quanh vị Lãnh Đế Tiêu Cẩn Uyên. Xuyên không thành phi tần thất sủng, bạn dùng tư duy hiện đại khuấy đảo cả hậu cung.",
           tags: ["Cổ trang", "Xuyên không", "Hài hước", "Thuần RP"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2213lhgV8H0xhXUtEIBzGY76hVSm6Fofb8b%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2883,6 +2924,7 @@
           character: "Hồng Kông Thập Niên 90",
           description:
             "Thế giới mở 100% thuần tự sự giữa ánh đèn neon Cửu Long thập niên 90: tự do chọn xuất thân để sinh tồn, đấu trí, làm ăn hay yêu hận.",
+          backstory: "Tháng 10 năm 1991, mưa thu đổ xuống đường Nathan khiến ánh đèn neon đỏ chu sa, xanh ngọc bích và vàng hổ phách loang trên mặt đường ướt. Sáu năm trước cột mốc trao trả 1997, cả Hương Cảng sống gấp gáp giữa chứng khoán, giang hồ, làm ăn và yêu hận — nơi bạn tự chọn xuất thân để tồn tại.",
           tags: ["Open World", "Hồng Kông 90s", "Giang hồ", "Thuần RP"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221vunMJ3Uo6C5MCWx85owtNTLrSoh4Udwk%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2898,6 +2940,7 @@
           character: "Thế Giới Ngầm Tokyo · Phạm Thiên",
           description:
             "Thế giới mở đậm chất noir giữa lòng Tokyo về đêm xoay quanh tổ chức Phạm Thiên (Bonten) — tự do định đoạt xuất thân, giao dịch và ranh giới sinh tử.",
+          backstory: "Khi màn đêm phủ xuống những khu phố đèn neon và góc khuất xa hoa của Tokyo, tổ chức tội phạm Phạm Thiên (Bonten) vận hành sau bức màn quyền lực lạnh lẽo. Trong thế giới mở đậm chất noir này, bạn tự do chọn thân phận, bước vào những cuộc giao dịch nguy hiểm và đối mặt trực diện với dàn nhân vật chủ chốt.",
           tags: ["Open World", "Tokyo Noir", "Bonten", "Hắc đạo"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221Dt6oQ4jadjIo_Ydj_Z_AlhDlJGmgzgv2%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2911,6 +2954,7 @@
           character: "Khuôn Viên Phong Tỏa",
           description:
             "Thế giới mở thuần kể chuyện lấy bối cảnh mạt thế xác sống thực tế và cuộc chiến băng nhóm học đường trong khuôn viên đại học bị phong tỏa.",
+          backstory: "22:15 đêm 14/11, Đại Học Tổng Hợp Đông Lăng nằm tách biệt trên sườn đồi Đông Bắc bất ngờ bị phong tỏa giữa dịch xác sống bùng phát. Bị cắt đứt hoàn toàn với bên ngoài, khuôn viên trường trở thành đấu trường sinh tồn khốc liệt giữa xác sống thực tế và các băng nhóm học đường.",
           tags: ["Mạt thế", "Học đường", "Sinh tồn", "Open World"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221BAHgk67HlbS7s8R-_z6_gpKak_cYbP6p%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2924,6 +2968,7 @@
           character: "Đội trưởng Cố Cảnh Thâm",
           description:
             "Nhập vai Đam Mỹ (BL) thuần cốt truyện: bạn là Pháp y sắc sảo có chút quái dị, buộc phải phối hợp sát sườn cùng Đội trưởng Trọng án kỷ luật thép.",
+          backstory: "Thành phố cảng Lâm Hải sáu triệu dân khoác lên mình hai gương mặt: tháp kính hào nhoáng ban ngày và những vụ án lạnh gáy trong màn sương biển về đêm. Trong vai một Pháp y sắc sảo có chút quái dị, bạn buộc phải phối hợp sát sườn cùng Đội trưởng Trọng án Cố Cảnh Thâm kỷ luật thép.",
           tags: ["BL", "Trinh thám", "Pháp y", "1-1"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2215n0Oyovn3ysnbHvdc0v37-cNPKy3NVbx%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2937,6 +2982,7 @@
           character: "Thẩm Yến Thanh (沈宴清)",
           description:
             "Thế giới thuần nhập vai đô thị u tối xoay quanh một nhân vật duy nhất — nơi mọi căng thẳng, rung động và ranh giới sống – chết do bạn quyết định.",
+          backstory: "Đêm mưa ngày 13/11 tại đô thị Giang Thành u tối, hương hoa nhài lạnh lẽo dẫn lối vào Hồ Sơ Số 09 xoay quanh một nhân vật duy nhất: Thẩm Yến Thanh. Không bảng điểm hay xúc xắc — mọi căng thẳng tâm lý, rung động chiếm hữu và ranh giới sống – chết vận hành hoàn toàn qua lựa chọn của bạn.",
           tags: ["1-1", "Đô thị u tối", "Tâm lý", "Thuần RP"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2217mGsI5pQff6a7tESSry2C2rwGnmQyjPz%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2950,6 +2996,7 @@
           character: "Vùng Cách Ly Seongjin",
           description:
             "Sinh tồn 18+ hiện đại Hàn Quốc: bạn là người thường 100% không dị năng, đấu trí từng phút với lũ Thực Khách biết giả giọng và phân thân.",
+          backstory: "Trước mùa thu năm 2026, Seongjin từng là thành phố cảng phồn hoa 1,8 triệu dân của Hàn Quốc — cho tới Đêm Thực Biến khi Bức Tường Vành Đai Đen dựng lên. Là một người thường 100% không dị năng, bạn phải đấu trí từng phút với lũ Thực Khách biết giả giọng, phân thân và phát sóng ngầm.",
           tags: ["Sinh tồn", "Kinh dị", "18+", "Đấu trí"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221eYgmcvzN4RYBdDHDtV3I1YyUGzZ2yxQk%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2965,6 +3012,7 @@
           character: "6 Vùng Sinh Thái Tự Nhiên",
           description:
             "Thế giới mở nhập vai động vật thuần tự nhiên: hóa thân thành bất kỳ loài động vật thật nào và tự do sinh tồn giữa 6 hệ sinh thái nối liền nhau.",
+          backstory: "Không lồng sắt sở thú hay khu bảo tồn khép kín — Dã Giới là một vùng lãnh thổ rộng lớn nối liền 6 hệ sinh thái từ hẻm bê tông đô thị đến rừng sâu, sông suối và núi đá. Bạn mở mắt dưới hình hài bất kỳ loài động vật thật nào, sống bằng mùi hương, gió và bản năng sinh tồn thuần tự nhiên.",
           tags: ["Open World", "Động vật", "Sinh tồn", "Tự nhiên"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221daF-du6i2fGgwdFgubXv5ue74erVXW2t%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2978,6 +3026,7 @@
           character: "Dương Gian & Huyễn Giới",
           description:
             "Thế giới mở cổ trang nhập vai tự do nơi bạn quyết định con đường tu đạo, trừ tà và sinh tồn giữa ranh giới Dương Gian và Huyễn Giới.",
+          backstory: "Thuở sơ khai, Cửu Trụ Thiên Mạc chia thế gian thành hai tầng: Dương Gian của người sống và Huyễn Giới đầy ảo ảnh quỷ dị. Giữa Kỷ Sương Mù khi ranh giới hai cõi dần rạn nứt, bạn bước vào thế giới cổ trang tự do tu đạo, trừ tà và tự quyết số phận.",
           tags: ["Cổ trang", "Trừ tà", "Huyền huyễn", "Open World"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221lDiyv_HE4Y53WlyxBijFFBk7g3pQ3hzO%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -2991,6 +3040,7 @@
           character: "Hành Trình Phiêu Lưu",
           description:
             "Câu chuyện nhập vai tự do giàu cảm xúc, nơi hành trình phiêu lưu, lời thoại và những lựa chọn của riêng bạn dẫn dắt toàn bộ số phận.",
+          backstory: "Thuở chưa ai biết đến danh xưng Thánh Kỵ Sĩ, bạn và Elliott chỉ là một đôi vợ chồng bình thường với những lời thề trước Nữ Thần và những đêm cầu nguyện bình yên. Câu chuyện thuần cảm xúc mở ra hành trình phiêu lưu, chia ly và những lựa chọn định đoạt số phận.",
           tags: ["Fantasy", "Romance", "Drama", "Thuần RP"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221jxX3SafyDRaeDbu_ccvlUItymHyE_v7M%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -3004,6 +3054,7 @@
           character: "Nhánh Tensei / Isekai",
           description:
             "Text-RPG thế giới mở kết hợp chiều sâu hệ thống Ma Pháp/Kiếm Phái cùng tinh thần lập tổ đội thám hiểm mê cung — chọn nhánh Tensei hoặc Isekai.",
+          backstory: "Kỷ Nguyên 422 tại Vatstell — lục địa kiếm và ma pháp rộng lớn hình thành từ tàn tích đại chiến cổ đại giữa Nhân Tộc, Ma Tộc và Long Tộc. Chọn nhánh Chuyển Sinh (Tensei) hoặc Dịch Chuyển (Isekai), bạn rèn luyện ma pháp, lập tổ đội và chinh phục những mê cung cổ xưa.",
           tags: ["Text-RPG", "Isekai", "Ma pháp", "Mê cung"],
           url: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221EAqtf5OP-Dctfu7IYFY2HxmJK6kLlxnP%22%5D,%22action%22:%22open%22,%22userId%22:%22107289682995567369635%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
           guideUrl: ""
@@ -3017,6 +3068,7 @@
           character: "Living World · Tu Tiên",
           description:
             "Thế giới mở thuần nhập vai cốt truyện tập trung 100% vào diễn biến tâm lý, mưu kế 3 phe và bi kịch cố nhân tương tàn.",
+          backstory: "Thế giới mở tu tiên thuần cốt truyện xoay quanh vòng xoáy mưu kế của ba thế lực lớn và bi kịch cố nhân tương tàn. Không thanh máu, không tung xúc xắc — mọi nước cờ, lòng người và nhân quả đều chuyển biến theo từng quyết định của bạn.",
           tags: ["Tu tiên", "Quyền mưu", "Living World", "Thuần RP"],
           url: "",
           guideUrl: ""
@@ -3064,6 +3116,8 @@
       const elModalTitle = document.getElementById("modalTitle");
       const elModalCharacter = document.getElementById("modalCharacter");
       const elModalDesc = document.getElementById("modalDesc");
+      const elModalBackstoryWrap = document.getElementById("modalBackstoryWrap");
+      const elModalBackstory = document.getElementById("modalBackstory");
       const elModalTags = document.getElementById("modalTags");
       const elModalNote = document.getElementById("modalNote");
       const elModalActions = document.getElementById("modalActions");
@@ -3245,6 +3299,14 @@
           ? `${item.character} · ${item.subtitle}`
           : item.character;
         elModalDesc.textContent = item.description;
+        if (elModalBackstoryWrap && elModalBackstory) {
+          if (item.backstory) {
+            elModalBackstory.textContent = item.backstory;
+            elModalBackstoryWrap.style.display = "block";
+          } else {
+            elModalBackstoryWrap.style.display = "none";
+          }
+        }
         elModalTags.innerHTML = (item.tags || [])
           .map((t) => `<li class="tag-item">${escapeHtml(t)}</li>`)
           .join("");
